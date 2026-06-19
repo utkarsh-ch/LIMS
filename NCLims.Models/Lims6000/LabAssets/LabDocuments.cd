@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="NCLims.Models.NewBatch.LabAssets.LabAsset" Collapsed="true">
+    <Position X="0.75" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAABAAQAAAAAAAAAAQAAIAACAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabAsset.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="Documents" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.LabAssetType" Collapsed="true">
+    <Position X="0.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAADEARBAAAAAAAAAACAAAAAgCBAAAAAEACAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabAssetType.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="LabAssets" />
+      <Property Name="Documents" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.Instrument" Collapsed="true">
+    <Position X="0.75" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAQAAAAAAEACAEAAAAAAAAA=</HashCode>
+      <FileName>Instrument.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="Documents" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.BatchSop" Collapsed="true">
+    <Position X="0.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IEAAAAAAACAAAIAIAAAAgAQQAAAAAQACAQACAAEAAAA=</HashCode>
+      <FileName>NewBatch\BatchSop.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="Documents" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.LabDocument" Collapsed="true">
+    <Position X="6" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAAACAAAAAAAAAAAAQAAAAAAAEAAAAAAAEABAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabDocument.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="Versions" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.MiscLabDocument" Collapsed="true">
+    <Position X="3.5" Y="6.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabDocument.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.InstrumentLabDocument" Collapsed="true">
+    <Position X="3.5" Y="4.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIAAAAAAAAAAQAAAAACAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabDocument.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.SopLabDocument" Collapsed="true">
+    <Position X="3.5" Y="5.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAACAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabDocument.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.LabAssetTypeLabDocument" Collapsed="true">
+    <Position X="3.5" Y="1.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabDocument.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.LabAssetLabDocument" Collapsed="true">
+    <Position X="3.5" Y="3" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIABAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabDocument.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.LabDocumentVersion" Collapsed="true">
+    <Position X="7.75" Y="1.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAAAAAAAABAAAAAACAAAAAAAAAAAAAQBAAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabDocumentVersion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.FileStorage" Collapsed="true">
+    <Position X="8" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgAAAAAABgAAAAkIAAACBACAAABAAAAAgAAABAAFU=</HashCode>
+      <FileName>FileStorage.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="LabDocumentVersion" />
+    </ShowAsAssociation>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

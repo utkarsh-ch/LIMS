@@ -1,0 +1,22 @@
+# Exclude NCLims.App wwwroot folder from TFS
+NCLims.App/wwwroot/
+
+# Exclude React build artifacts
+Lims6000.ClientUIApp/dist/
+Lims6000.ClientUIApp/node_modules/
+
+# Exclude .NET build artifacts
+**/bin/
+**/obj/
+
+# Exclude Visual Studio files
+**/.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Exclude temp files
+**/*.tmp
+**/*.temp
+**/*.log

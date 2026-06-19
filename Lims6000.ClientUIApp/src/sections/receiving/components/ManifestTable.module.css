@@ -1,0 +1,132 @@
+/* Use auto layout to let columns size naturally */
+.manifestTable :global(.ant-table) {
+  table-layout: auto !important;
+}
+
+/* Override the global 15px width forced by NavMenuItemManagement.css */
+.manifestTable :global(.ant-table-thead > tr > th:first-child) {
+  width: 200px !important;
+  max-width: 200px !important;
+  min-width: 200px !important;
+  white-space: nowrap !important;
+}
+
+.manifestTable :global(.ant-table-tbody > tr > td:first-child) {
+  width: 200px !important;
+  max-width: 200px !important;
+  min-width: 200px !important;
+  white-space: nowrap !important;
+}
+
+/* Override the global 33px width for second column (Client field) */
+.manifestTable :global(.ant-table-thead > tr > th:nth-child(2)) {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 150px !important;
+}
+
+.manifestTable :global(.ant-table-tbody > tr > td:nth-child(2)) {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 150px !important;
+}
+
+/* Override colgroup col width that's also being forced to 15px and 33px */
+.manifestTable :global(.ant-table colgroup col:first-child) {
+  width: 200px !important;
+}
+
+.manifestTable :global(.ant-table colgroup col:nth-child(2)) {
+  width: auto !important;
+}
+
+/* Override flex behaviors */
+.manifestTable :global(.ant-table-thead > tr > th:first-child),
+.manifestTable :global(.ant-table-tbody > tr > td:first-child),
+.manifestTable :global(.ant-table-thead > tr > th:nth-child(2)),
+.manifestTable :global(.ant-table-tbody > tr > td:nth-child(2)) {
+  flex: none !important;
+}
+
+/* Fix for manifest column content */
+.manifestTable :global(.manifest-column) {
+  white-space: nowrap !important;
+}
+
+/* Ensure table headers don't wrap text */
+.manifestTable :global(.ant-table-thead > tr > th) {
+  white-space: nowrap !important;
+}
+
+/* Ensure uniform spacing for all columns */
+.manifestTable :global(.ant-table-thead > tr > th),
+.manifestTable :global(.ant-table-tbody > tr > td) {
+  padding: 8px 10px !important;
+}
+
+/* License # column (3rd) - control width */
+.manifestTable :global(.ant-table-thead > tr > th:nth-child(3)),
+.manifestTable :global(.ant-table-tbody > tr > td:nth-child(3)) {
+  width: 120px !important;
+  min-width: 120px !important;
+  max-width: 120px !important;
+}
+
+/* Status column (4th) - fixed compact width */
+.manifestTable :global(.ant-table-thead > tr > th:nth-child(4)),
+.manifestTable :global(.ant-table-tbody > tr > td:nth-child(4)) {
+  width: 90px !important;
+  min-width: 90px !important;
+  max-width: 90px !important;
+}
+
+/* Samples column (5th) - fixed compact centered */
+.manifestTable :global(.ant-table-thead > tr > th:nth-child(5)),
+.manifestTable :global(.ant-table-tbody > tr > td:nth-child(5)) {
+  width: 65px !important;
+  min-width: 65px !important;
+  max-width: 65px !important;
+  text-align: center !important;
+}
+
+/* Override colgroup for License, Status, Samples and ETA columns */
+.manifestTable :global(.ant-table colgroup col:nth-child(3)) {
+  width: 120px !important;
+}
+
+.manifestTable :global(.ant-table colgroup col:nth-child(4)) {
+  width: 90px !important;
+}
+
+.manifestTable :global(.ant-table colgroup col:nth-child(5)) {
+  width: 65px !important;
+}
+
+.manifestTable :global(.ant-table colgroup col:nth-child(7)) {
+  width: 110px !important;
+}
+
+/* Give Test Categories column more space */
+.manifestTable :global(.ant-table-thead > tr > th:nth-child(6)),
+.manifestTable :global(.ant-table-tbody > tr > td:nth-child(6)) {
+  min-width: 150px !important;
+}
+
+/* Give ETA column consistent width */
+.manifestTable :global(.ant-table-thead > tr > th:nth-child(7)),
+.manifestTable :global(.ant-table-tbody > tr > td:nth-child(7)) {
+  width: 110px !important;
+  min-width: 110px !important;
+  max-width: 110px !important;
+}
+
+/* Created column (8th) - standard spacing */
+.manifestTable :global(.ant-table-thead > tr > th:nth-child(8)),
+.manifestTable :global(.ant-table-tbody > tr > td:nth-child(8)) {
+  /* Uses default padding from general rule */
+}
+
+/* Reset all column widths to auto except first column */
+.manifestTable :global(.ant-table colgroup col:not(:first-child)) {
+  width: auto !important;
+}

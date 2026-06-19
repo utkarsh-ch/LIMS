@@ -1,0 +1,76 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="container mobile-screen"
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card-group">
+                <div class="card p-2">
+                    <div class="card-body">
+                        <form method="post">
+                            <input asp-for="ReturnUrl" type="hidden" />
+                            <h1>Login</h1>
+                            <p class="text-muted">Sign In to your account</p>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label asp-for="Input.Email">Email</label>
+                                    <input asp-for="Input.Email" class="form-control" />
+                                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label asp-for="Input.Password">Password</label>
+                                    <input asp-for="Input.Password" class="form-control" />
+                                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label asp-for="Input.RememberMe">
+                                            <input asp-for="Input.RememberMe" />
+                                            Remember Me
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12"><div asp-validation-summary="All" class="text-danger"></div></div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <button type="submit" class="btn btn-primary">Log  in</button>
+                                </div>
+                                <div class="col-6 text-right">
+                                    <a asp-page="./ForgotPassword">Forgot your password</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card text-white bg-primary py-5 d-md-down-none" style="width:44%">
+                    <div class="card-body text-center">
+                        <div>
+                            <img src="https://static1.squarespace.com/static/5b4e0bc770e802facf27e787/t/5cd049007208440001ea86fc/1557154051187/White+Letters.png?format=1000w" height=100px width="250px" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link href="~/css/mobile.css" rel="stylesheet" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    .validation-summary-errors ul {
+        list-style-type: none;
+        padding: 0;
+    }
+</style>

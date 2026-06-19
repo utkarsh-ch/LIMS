@@ -1,0 +1,109 @@
+﻿@using NCLims.App.Pages
+@using Microsoft.FluentUI.AspNetCore.Components
+@using System.Security.Policy
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@using NCLims.Business.Lims6000
+<div class="hide">
+    <h3>NavMenuArbitrator</h3>
+    <TelerikDialog @bind-Visible="@ArbitratorVisible"
+                   Title="@Title">
+        <DialogContent>
+            <FluentListbox TOption="NavBatchSopVm"
+                           Items="@Sops"
+                           Id="sop-listbox"
+                           Height="300px"
+                           OptionValue="@(s => s.Id.ToString())"
+                           OptionText="@(s => s.DisplayName)"
+                           SelectedOptionChanged="SelectedOptionChanged"
+                           @bind-Value="@_selectedValue"/>
+        </DialogContent>
+        <DialogButtons>
+            <TelerikButton OnClick="@(() =>CloseDialog())">Cancel</TelerikButton>
+            <TelerikButton OnClick="@(() => SelectSop())" ThemeColor="primary">Select Sop</TelerikButton>
+        </DialogButtons>
+    </TelerikDialog>
+</div>
+
+@code {
+    [Inject] protected ILayoutService LayoutService { get; set; }
+    [Inject] protected NavigationManager NavigationManager { get; set; }
+    [Inject] protected INavMenuService NavMenuService { get; set; }
+    [CascadingParameter] public MainLayoutNCLims3 MainLayout { get; set; }
+    [CascadingParameter] public bool ArbitratorVisible { get; set; } = true;
+    private List<NavBatchSopVm> Sops { get; set; } = [];
+    private string? Url { get; set; }
+    private bool Visible { get; set; } = true;
+    private string Title { get; set; } = "Select SOP";
+
+    private NavBatchSopVm? _selectedItem;
+    private string? _selectedValue;
+
+    protected override Task OnInitializedAsync()
+    {
+        base.OnInitializedAsync();
+        return Task.CompletedTask;
+    }
+
+    public async void Arbitrate(NavMenuItemVm? navMenuItemVm)
+    {
+        Sops = [];
+        ArbitratorVisible = false;
+        StateHasChanged();
+
+        if (navMenuItemVm is null || navMenuItemVm.AppUrl is null) return;
+
+        if (navMenuItemVm.ArbitratorVisible)
+        {
+            ArbitratorVisible = true;
+            Sops = navMenuItemVm.Sops;
+            StateHasChanged();
+        }
+        else
+        {
+            ArbitratorVisible = false;
+            Sops = [];
+            NavigationManager.NavigateTo(navMenuItemVm.NavigationUrl, false);
+        }
+    }
+
+    private bool NeedToArbitrate(string lastSuffix)
+    {
+        return true;
+    }
+
+    private void CloseDialog()
+    {
+        ArbitratorVisible = false;
+    }
+
+    private void SelectSop()
+    {
+
+        if (_selectedItem != null)
+        {
+            var url = _selectedItem.Url;
+            _selectedItem = null;
+            NavigationManager.NavigateTo(url, false);
+            StateHasChanged();
+        }
+        CloseDialog();
+    }
+
+    private void SelectedOptionChanged(NavBatchSopVm navBatchSopVm)
+    {
+        _selectedItem = navBatchSopVm;
+        StateHasChanged();
+    }
+}
+
+
+<style>
+    .show {
+        border: 2px solid orange;
+        display:block;
+    }
+
+    .hide {
+        display: none;
+    }
+</style>

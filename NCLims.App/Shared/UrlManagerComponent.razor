@@ -1,0 +1,72 @@
+﻿@using NCLims.Business.Lims6000
+@inject NavigationManager NavigationManager
+
+@code {
+
+    [Parameter] public List<NavMenuItemVm> MenuItems { get; set; }
+
+    [Parameter] public MainLayoutNCLims3? MainLayout { get; set; }
+
+    protected override void OnInitialized()
+    {
+        UpdateLayoutBasedOnUri(NavigationManager.Uri);
+
+        // Subscribe to URL changes
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        UpdateLayoutBasedOnUri(e.Location);
+    }
+
+    private void UpdateLayoutBasedOnUri(string uri)
+    {
+        var path = new Uri(uri).AbsolutePath.TrimStart('/');
+
+        if (string.IsNullOrEmpty(path) || MenuItems == null)
+        {
+            MainLayout?.UpdateLayoutBreadcrumb(new List<string> { "Home" }, "Home");
+            return;
+        }
+
+        var navMenuItem = MenuItems.FirstOrDefault(mi => mi.NavigationUrl == path);
+
+        if (navMenuItem != null)
+        {
+            var breadcrumbs = GetBreadcrumbs(MenuItems, navMenuItem);
+
+            MainLayout?.UpdateLayoutBreadcrumb(breadcrumbs, navMenuItem.PageTitle);
+        }
+    }
+
+    public List<string> GetBreadcrumbs(List<NavMenuItemVm> navMenuItems, NavMenuItemVm currentNavMenuItem)
+    {
+        var parentNames = new List<string>();
+        parentNames.Add(currentNavMenuItem.Name);
+
+        // Recursive helper function to find parents
+        void FindParent(NavMenuItemVm item)
+        {
+            var parentItem = navMenuItems.FirstOrDefault(x => x.Id == item.ParentItemId);
+
+            if (parentItem != null)
+            {
+                parentNames.Add(parentItem.Name);
+                FindParent(parentItem);
+            }
+        }
+
+        FindParent(currentNavMenuItem);
+
+        parentNames.Reverse();
+
+        return parentNames;
+    }
+
+    public void Dispose()
+    {
+        // Unsubscribe to avoid memory leaks
+        NavigationManager.LocationChanged -= OnLocationChanged;
+    }
+}

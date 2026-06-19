@@ -1,0 +1,20 @@
+[Compound Table],,,,,,,,
+Sample Name,Data File Name,Concentration,Name,Weight (G),Volume (L),Dilution,Rep. Number,Analyst
+29197,C:\LabSolutions\Data\MI Method Development\2022\Mycotoxins\20220921\10 ppb neat-1_20220921 Mycotoxin Check_004.lcd,7,Aflatoxin-G1,0.5,0.01,5,1,CW
+29197,C:\LabSolutions\Data\MI Method Development\2022\Mycotoxins\20220921\10 ppb neat-1_20220921 Mycotoxin Check_004.lcd,7,Aflatoxin-G2,0.5,0.01,5,1,CW
+29197,C:\LabSolutions\Data\MI Method Development\2022\Mycotoxins\20220921\10 ppb neat-1_20220921 Mycotoxin Check_004.lcd,43,Aflatoxin-B2,0.5,0.01,5,1,CW
+29197,C:\LabSolutions\Data\MI Method Development\2022\Mycotoxins\20220921\10 ppb neat-1_20220921 Mycotoxin Check_004.lcd,3,Aflatoxin-B1,0.5,0.01,5,1,CW
+29197,C:\LabSolutions\Data\MI Method Development\2022\Mycotoxins\20220921\10 ppb neat-1_20220921 Mycotoxin Check_004.lcd,13,Ochratoxin A,0.5,0.01,5,1,CW
+[Group Table],,,,,,,,
+Group ID,Group Name,Total Concentration,,,,,,
+[Header Table],,,,,,,,
+Instrument Name,LCMS-8060,,,,,,,
+Acquisition Date Time,11/17/2022,,,,,,,
+Sample Name,29197,,,,,,,
+[Instrument Config Table],,,,,,,,
+NA,MS,NA,O11105870126US,,,,,
+NA,SIL-40C XR,1.05,L22215700322,,,,,
+NA,SCL-40,1.3,L22105700337,,,,,
+NA,LC-40B XR,1.06,L22145950071,,,,,
+NA,LC-40B XR,1.06,L22145950071,,,,,
+NA,CTO-40C,1,L22245850110,,,,,

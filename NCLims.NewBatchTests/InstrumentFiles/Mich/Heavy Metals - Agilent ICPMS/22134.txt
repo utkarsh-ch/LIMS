@@ -1,0 +1,31 @@
+[Header]		
+		
+[File Information]	
+
+[Configuration]
+Instrument Name	ICPMS2
+	
+		
+[Sample Information]		
+Acquired	2/17/2022 13:15	
+Sample Name	22134
+Sample ID		
+Injection Volume	1	
+		
+[Option Information]		
+Weight (G)	0.4321	
+Volume (L)	0.05	
+Dilution	2	
+Analyst	AS	
+Rep. Number	1	
+		
+[Compound Results(ICP)]		
+# of IDs	3	
+ID#	Name	Conc.
+1	Hg	0.7164
+2	Cr	2.3331
+3	Cd	1.9531
+4	Ni	0.3134
+5	As	1.3424
+6	Cu	6.2466
+7	Pb	5.4253

@@ -1,0 +1,81 @@
+﻿@using Microsoft.AspNetCore.Hosting
+@using NCLims.Data
+@using NCLims.Utilities
+@using DocumentFormat.OpenXml.Math
+@using Microsoft.Extensions.Configuration
+
+@inject IWebHostEnvironment _env;
+@inject NCLimsContextFactory _ctxFactory;
+@inject IConfiguration _configuration;
+
+
+<TelerikTooltip TargetSelector="#hover-tooltip" ShowOn="@TooltipShowEvent.Hover">
+</TelerikTooltip>
+@{
+
+    // Remove marker when condition in no longer necessary
+    var dateTime = NCLimsEnvironment.GetEnvironmentVariableAsDateTime("R_WI_1377").ToString() ?? string.Empty;
+    var runOldCode = NCLimsEnvironment.RunOldCode("R_WI_1377");
+    var marker = runOldCode ? "*" : string.Empty; 
+    var tooltip = (marker == "*") ? $"New code on {dateTime}" : null;
+
+    switch (_env.EnvironmentName)
+    {
+        case "Production":
+            <h3 class="production">
+                @if (string.IsNullOrWhiteSpace(tooltip))
+                {
+                    <span>@($"{marker}")</span>
+                }
+                else
+                {
+                    <span id="hover-tooltip" href="#" title="@($"{tooltip}")">@($"{marker}")</span>
+                }
+            </h3>
+            break;
+
+        default:
+            <h3 class="@_env.EnvironmentName.ToLower()">
+                @if (string.IsNullOrWhiteSpace(tooltip))
+                {
+                    <span>@($"{_env.EnvironmentName} {marker}")</span>
+                }
+                else
+                {
+                    <span id="hover-tooltip" href="#" title="@($"{tooltip}")">@($"{_env.EnvironmentName} {marker}")</span>
+                }
+            </h3>
+            <span class="database hidden">@(_ctxFactory.DatabaseName)</span>
+            break;
+    }
+}
+
+<style>
+/*     .production {
+        color: #0056b3;
+    }
+
+    .qa {
+        color: #ff0000;
+    }
+
+    .feature {
+        color: #800080;
+    }
+
+    .development {
+        color: #006400;
+    }
+
+    .database {
+        background-color: #0D6EFD;
+        color: white;
+        font-size: small;
+        margin-left: 24px;
+        padding: 5px;
+    }
+
+    h3 {
+        margin-bottom: 0 !important;
+    } */
+</style>

@@ -1,0 +1,70 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup Label="Globals">
+    <SccProjectName></SccProjectName>
+    <SccProvider></SccProvider>
+    <SccAuxPath></SccAuxPath>
+    <SccLocalPath></SccLocalPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <!-- This prevents VS from trying to compile this as a C# project -->
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- Custom properties for React build -->
+    <ReactAppFolder>$(MSBuildProjectDirectory)</ReactAppFolder>
+    <ReactBuildOutput>$(ReactAppFolder)\dist</ReactBuildOutput>
+  </PropertyGroup>
+
+  <!-- Include all React source files for VS solution explorer -->
+  <ItemGroup>
+    <Content Include="src\**\*" />
+    <Content Include="public\**\*" />
+    <Content Include=".claude\settings.local.json" />
+    <Content Include="index.html" />
+    <Content Include="package.json" />
+    <Content Include="package-lock.json" />
+    <Content Include="tsconfig.json" />
+    <Content Include=".eslintrc.js" />
+    <Content Include=".prettierrc" />
+    <Content Include=".vscode\**\*" />
+    <Content Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CLAUDE.md" />
+    <None Include="Typical Vibe Coding Session Flow.md" />
+    <None Include="vite.config.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="src\sections\analysis\terpenes\components\" />
+    <Folder Include="src\sections\batch\shared\benchsheet\hooks\" />
+    <Folder Include="src\sections\batch\shared\benchsheet\procedures\" />
+  </ItemGroup>
+
+  <!-- Custom build targets -->
+  <Target Name="EnsureNodeModules" BeforeTargets="Build">
+    <Message Text="Installing npm dependencies for React app..." Importance="high" />
+    <Exec Command="npm ci" WorkingDirectory="$(ReactAppFolder)" Condition="!Exists('$(ReactAppFolder)\node_modules')" />
+  </Target>
+
+  <Target Name="BuildReactApp" AfterTargets="Build">
+    <Message Text="Building React application..." Importance="high" />
+    <Exec Command="npm run build" WorkingDirectory="$(ReactAppFolder)" />
+    <Message Text="React build completed. Output in: $(ReactBuildOutput)" Importance="high" />
+  </Target>
+
+  <Target Name="CleanReactApp" BeforeTargets="Clean">
+    <Message Text="Cleaning React build output..." Importance="high" />
+    <RemoveDir Directories="$(ReactBuildOutput)" Condition="Exists('$(ReactBuildOutput)')" />
+    <!-- Optionally clean node_modules on deep clean -->
+    <RemoveDir Directories="$(ReactAppFolder)\node_modules" Condition="'$(CleanNodeModules)' == 'true'" />
+  </Target>
+
+  <!-- Development target for VS debugging -->
+  <Target Name="StartReactDev" Condition="'$(Configuration)' == 'Debug'">
+    <Message Text="Starting React development server..." Importance="high" />
+    <Message Text="Run 'npm start' in $(ReactAppFolder) to start development server" Importance="high" />
+  </Target>
+
+</Project>

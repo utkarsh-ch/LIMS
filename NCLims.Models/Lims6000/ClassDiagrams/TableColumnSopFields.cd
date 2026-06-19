@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="NCLims.Models.NewBatch.BatchSop" Collapsed="true">
+    <Position X="6.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IEAAAAAAACAAAIAIAAAAgAQQAAAAAQACAQACAAEAAAA=</HashCode>
+      <FileName>NewBatch\BatchSop.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="SopFields" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.SopField" Collapsed="true">
+    <Position X="8.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAEEAAgAAEAAAAAAABAAAUAAAgAAgAAAAAIgIACAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.TableColumnSopField">
+    <Position X="8.25" Y="3.5" Width="2" />
+    <Compartments>
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAQBAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.TableColumnTextSopField">
+    <Position X="8.25" Y="6.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAABAACA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.TableColumnIntSopField">
+    <Position X="14.25" Y="6.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAQAAAAABAAAAAAAAAAAAAABAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.TableColumnDoubleSopField">
+    <Position X="2.25" Y="6.5" Width="2.25" />
+    <Compartments>
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAQAAAAABAAAAAAAAAAAAAAAABAEAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.TableColumnDateTimeField">
+    <Position X="5.25" Y="6.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAABAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.TableColumnSopEnumField">
+    <Position X="11.25" Y="6.5" Width="2.25" />
+    <Compartments>
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

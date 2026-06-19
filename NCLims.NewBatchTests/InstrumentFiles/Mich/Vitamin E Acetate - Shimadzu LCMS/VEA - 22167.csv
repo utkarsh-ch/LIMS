@@ -1,0 +1,16 @@
+[Compound Table],,,,,,,,
+Sample Name,Data File Name,Concentration,Name,Weight (G),Volume (L),Dilution,Rep. Number,Analyst
+22167,C:\LabSolutions\Data\Validation\2021\VitEA\20210511\5112021_100 ppb_010.lcd,17.223,Vitamin E Acetate,0.522,0.04,50,2,AS
+[Group Table],,,,,,,,
+Group ID,Group Name,Total Concentration,,,,,,
+[Header Table],,,,,,,,
+Instrument Name,LCMS-8060,,,,,,,
+Acquisition Date Time,11/08/2021,,,,,,,
+Sample Name,22167,,,,,,,
+[Instrument Config Table],,,,,,,,
+NA,MS,NA,O11105870126US,,,,,
+NA,SIL-40C XR,1.05,L22215700322,,,,,
+NA,SCL-40,1.3,L22105700337,,,,,
+NA,LC-40B XR,1.04,L22145700232,,,,,
+NA,LC-40B XR,1.04,L22145700232,,,,,
+NA,CTO-40C,1,L22245850110,,,,,

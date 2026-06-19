@@ -1,0 +1,21 @@
+[Compound Table],,,,,,,,
+Sample Name,Data File Name,Concentration,Name,Weight (G),Volume (L),Dilution,Rep. Number,Analyst
+29240,C:\LabSolutions\Data\Proficiency Testing\2022\Myotoxins\20221128\11282022_ICV 1ppb_010.lcd,0.839402115,Aflatoxin-B1,0.223,0.015,1,0,JP
+29240,C:\LabSolutions\Data\Proficiency Testing\2022\Myotoxins\20221128\11282022_ICV 1ppb_010.lcd,0.800477404,Aflatoxin-B2,0.223,0.015,1,0,JP
+29240,C:\LabSolutions\Data\Proficiency Testing\2022\Myotoxins\20221128\11282022_ICV 1ppb_010.lcd,0.976514293,Aflatoxin-G1,0.223,0.015,1,0,JP
+29240,C:\LabSolutions\Data\Proficiency Testing\2022\Myotoxins\20221128\11282022_ICV 1ppb_010.lcd,0.892712364,Aflatoxin-G2,0.223,0.015,1,0,JP
+29240,C:\LabSolutions\Data\Proficiency Testing\2022\Myotoxins\20221128\11282022_ICV 1ppb_010.lcd,0.859153052,Ochratoxin A,0.223,0.015,1,0,JP
+29240,C:\LabSolutions\Data\Proficiency Testing\2022\Myotoxins\20221128\11282022_ICV 1ppb_010.lcd,1,13C20 OTA,0,0,0,0,0
+[Group Table],,,,,,,,
+Group ID,Group Name,Total Concentration,,,,,,
+[Header Table],,,,,,,,
+Instrument Name,LCMS-8060,,,,,,,
+Acquisition Date Time,11/29/2022,,,,,,,
+Sample Name,29240,,,,,,,
+[Instrument Config Table],,,,,,,,
+NA,MS,NA,O11105870126US,,,,,
+NA,SIL-40C XR,1.05,L22215700322,,,,,
+NA,SCL-40,1.3,L22105700337,,,,,
+NA,LC-40B XR,1.06,L22145950071,,,,,
+NA,LC-40B XR,1.06,L22145950071,,,,,
+NA,CTO-40C,1,L22245850110,,,,,

@@ -1,0 +1,46 @@
+﻿::deep .app-bar-custom {
+    padding: 0;
+    background: #e5e2e0;
+    margin-bottom: 20px;
+}
+    ::deep .app-bar-custom.k-appbar-sticky {
+        z-index: 1;
+    }
+
+::deep .menu-btn {
+    color: var(--toolbar-item-color) !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+}
+
+.vertical-separator {
+    height: 50px;
+    width: 1px;
+    background: #ccc4c4;
+}
+
+::deep .home-icon, ::deep .notification-icon {
+    color: var(--toolbar-item-color);
+}
+
+::deep .breadcrumbs-item {
+    margin-left: 13px;
+    margin-right: 13px;
+    color: var(--toolbar-item-color);
+    font-size: 12px;
+}
+
+.logout-a {
+    padding: 9px 7px 7px;
+}
+.logout-a:hover {
+    border-radius: 50%;
+    background: #363635;
+}
+.toolbar-icon {
+    font-size: 26px;
+    text-align: center;
+}
+.logout-icon {
+    color: #ee3333;
+}

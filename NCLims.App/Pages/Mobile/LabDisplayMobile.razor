@@ -1,0 +1,35 @@
+﻿@using Serilog
+@using NCLims.Data.Utilities
+@using NCLims.Data
+@using NCLims.Business
+
+@inject IUserDetailService UserDetailService
+
+<AuthorizeView>
+    <Authorized>
+        <span class="btn-link">@_cb.LabName</span>
+    </Authorized>
+    <NotAuthorized>
+        <span class="btn-link">@_cb.LabName</span>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code
+{
+    private LabDisplayCb _cb;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _cb = new LabDisplayCb();
+            await _cb.Initialize(
+                UserDetailService);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "");
+            throw;
+        }
+    }
+}

@@ -1,0 +1,61 @@
+﻿@page "/navmenutree"
+
+@using Microsoft.FluentUI.AspNetCore.Components;
+@using System.Reflection;
+@using Log = Serilog.Log;
+@using System.Diagnostics;
+
+@if (MenuItemVms is not null)
+{
+    @foreach (var (item, index) in MenuItemVms.Select((v, i)=>(v, i)))
+        {
+            <FluentTreeItem @key="@item" Data="@item" Text="@item.Name">
+                
+                @if (item.ChildItems.Any())
+                {
+                    <NavMenuTree BreadCrumb="" ParentItem="@(item)" MenuItemVms="item.ChildItems" />
+                }
+
+                <NCLims.App.Pages.NewBatch.Icon IconColor="white" IconExpression="@item.Icon"/>
+                <NCLims.App.Pages.NewBatch.Emoji EmojiExpression="@item.Icon"/>
+                @if (@item.Value is not null)
+                {
+                    <FluentBadge Circular="true" Class="text-subtitle" Appearance="Appearance.Accent" slot="end">
+                        @item.Value
+                    </FluentBadge>
+                }
+            </FluentTreeItem>
+
+            if (index != MenuItemVms.Count - 1 && item.ParentItemId is null)
+            {
+                <div class="hr-divider"></div>
+            }
+        }
+}
+else
+{
+    @for (int i = 0; i <= 7; i++)
+    {
+        <TelerikSkeleton Class="ml-4" ShapeType="@SkeletonShapeType.Text" Width="140px" Height="20px"></TelerikSkeleton>
+
+        if (i != 7)
+        {
+            <div class="hr-divider my-2"></div>
+        }
+    }
+}
+<style>
+    ::part(positioning-region) {
+        background: transparent !important;
+        height: 38px;
+        display: flex;
+        align-items: center;
+    }
+    ::part(content-region) {
+        color: var(--secondary-font-color);
+        font-size: 14px;
+    }
+    ::slotted(start) {
+        fill: var(--secondary-font-color);
+    }
+</style>

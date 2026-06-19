@@ -1,0 +1,491 @@
+/* MenuPreview.css - Styles for navigation menu preview component */
+
+/* Main container */
+.menu-preview {
+  margin-bottom: 16px;
+  border: 1px solid #d9d9d9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.menu-preview-tree {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+/* Empty state */
+.menu-preview-empty {
+  padding: 20px 0;
+}
+
+/* Header elements */
+.menu-preview-changes-tag {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.menu-preview-legend {
+  font-size: 12px;
+}
+
+.menu-preview-legend-new {
+  color: #52c41a;
+}
+
+.menu-preview-legend-modified {
+  color: #faad14;
+}
+
+.menu-preview-legend-child-changes {
+  color: #1890ff;
+}
+
+/* Menu item base styles */
+.menu-preview-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  margin: 2px 0;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.menu-preview-item:hover {
+  background-color: #f5f5f5;
+}
+
+/* Level-based indentation */
+.menu-preview-level-0 {
+  margin-left: 0;
+}
+
+.menu-preview-level-1 {
+  margin-left: 20px;
+}
+
+.menu-preview-level-2 {
+  margin-left: 40px;
+}
+
+.menu-preview-level-3 {
+  margin-left: 60px;
+}
+
+/* Connection lines for hierarchy */
+.menu-preview-connector {
+  position: absolute;
+  left: -16px;
+  top: 0;
+  height: 100%;
+  width: 16px;
+}
+
+.menu-preview-line {
+  position: relative;
+  height: 100%;
+}
+
+.menu-preview-line::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 50%;
+  width: 1px;
+  background-color: #d9d9d9;
+}
+
+.menu-preview-line::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 8px;
+  height: 1px;
+  background-color: #d9d9d9;
+}
+
+.menu-preview-line--last::before {
+  bottom: 50%;
+}
+
+/* Item content */
+.menu-preview-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.menu-preview-name {
+  font-weight: 500;
+  color: #262626;
+}
+
+.menu-preview-icon-tag {
+  font-size: 11px;
+  padding: 0 4px;
+  line-height: 16px;
+  height: 16px;
+}
+
+.menu-preview-inactive-icon {
+  color: #bfbfbf;
+}
+
+/* Status annotations */
+.menu-preview-item--new {
+  background-color: #f6ffed;
+  border-left: 3px solid #52c41a;
+  box-shadow: 0 1px 3px rgba(82, 196, 26, 0.2);
+}
+
+.menu-preview-item--new .menu-preview-name {
+  font-weight: 600;
+  color: #135200;
+}
+
+.menu-preview-item--modified {
+  background-color: #fffbe6;
+  border-left: 3px solid #faad14;
+  box-shadow: 0 1px 3px rgba(250, 173, 20, 0.2);
+}
+
+.menu-preview-item--modified .menu-preview-name {
+  font-style: italic;
+  color: #d46b08;
+}
+
+.menu-preview-item--inactive {
+  opacity: 0.6;
+  background-color: #fafafa;
+  border-left: 3px solid #bfbfbf;
+}
+
+.menu-preview-item--inactive .menu-preview-name {
+  text-decoration: line-through;
+  color: #8c8c8c;
+}
+
+.menu-preview-item--has-changes {
+  border-left: 3px solid #1890ff;
+  background-color: #f0f7ff;
+}
+
+.menu-preview-item--has-changes .menu-preview-name {
+  color: #0050b3;
+}
+
+/* Status icons */
+.menu-preview-status-icon {
+  font-size: 14px;
+}
+
+.menu-preview-status-icon--new {
+  color: #52c41a;
+}
+
+.menu-preview-status-icon--modified {
+  color: #faad14;
+}
+
+.menu-preview-status-icon--child-changes {
+  color: #1890ff;
+}
+
+/* Children container */
+.menu-preview-children {
+  position: relative;
+}
+
+/* Divider item styles */
+.menu-preview-item--divider {
+  background-color: #f8f9fa;
+  border-left: 3px solid #1890ff;
+  margin: 8px 0;
+}
+
+.menu-preview-item--divider .menu-preview-content {
+  align-items: center;
+}
+
+.menu-preview-item--divider .ant-divider {
+  border-top-color: #1890ff;
+  opacity: 0.6;
+}
+/* Tooltip content */
+.menu-preview-tooltip-status {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 12px;
+  color: #1890ff;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .menu-preview-tree {
+    max-height: 300px;
+  }
+  
+  .menu-preview-legend {
+    display: none;
+  }
+  
+  .menu-preview-level-1 {
+    margin-left: 16px;
+  }
+  
+  .menu-preview-level-2 {
+    margin-left: 32px;
+  }
+  
+  .menu-preview-level-3 {
+    margin-left: 48px;
+  }
+}
+
+/* Horizontal menu preview styles */
+.menu-preview-horizontal {
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.menu-preview-header-simulation {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0,21,41,.08);
+  height: 64px;
+  gap: 12px;
+}
+
+.menu-preview-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  padding: 6px 12px;
+  border-radius: 4px;
+  min-width: 120px;
+  height: 35px;
+}
+
+.menu-preview-logo-img {
+  height: 35px;
+  width: auto;
+  object-fit: contain;
+  max-width: 150px;
+}
+
+.menu-preview-user-section {
+  font-size: 12px;
+  color: #666;
+  padding: 4px 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: center;
+}
+
+.menu-preview-legend-horizontal {
+  padding: 8px 16px;
+  background: #fafafa;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+/* Horizontal menu specific overrides */
+.menu-preview-horizontal .ant-menu-horizontal {
+  line-height: 64px;
+}
+
+.menu-preview-horizontal .ant-menu-horizontal > .ant-menu-item,
+.menu-preview-horizontal .ant-menu-horizontal > .ant-menu-submenu {
+  border-bottom: none;
+}
+
+.menu-preview-horizontal .ant-menu-horizontal > .ant-menu-item:hover,
+.menu-preview-horizontal .ant-menu-horizontal > .ant-menu-submenu:hover {
+  border-bottom: 2px solid #1890ff;
+  color: #1890ff;
+}
+
+.menu-preview-horizontal .ant-menu-item-icon {
+  margin-right: 6px;
+}
+
+/* Status annotations in horizontal view */
+.menu-preview-horizontal .ant-menu-item span,
+.menu-preview-horizontal .ant-menu-submenu-title span {
+  position: relative;
+}
+
+/* Tab styling */
+.menu-preview .ant-tabs-nav {
+  margin-bottom: 0;
+}
+
+.menu-preview .ant-tabs-content-holder {
+  padding-top: 0;
+}
+
+.menu-preview .ant-tabs-tabpane {
+  padding-top: 0;
+}
+
+/* Live update indicators */
+.menu-preview .ant-badge {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Test menu button enhanced styling */
+.menu-preview .ant-btn-primary .ant-badge-count {
+  background-color: #ffffff;
+  color: #1890ff;
+  border: 1px solid #1890ff;
+}
+
+/* Test dropdown menu styling */
+.menu-preview-test-dropdown .ant-dropdown-menu {
+  max-height: 400px;
+  overflow-y: auto;
+  min-width: 300px;
+}
+
+.menu-preview-test-dropdown .ant-dropdown-menu-item {
+  padding: 8px 12px;
+}
+
+.menu-preview-test-dropdown .ant-dropdown-menu-item:hover {
+  background-color: #f0f7ff;
+}
+
+/* Status indicators in test menu */
+.menu-preview-test-dropdown .ant-tag {
+  margin-left: 8px;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+/* Dark theme support */
+.dark-theme .menu-preview {
+  border-color: #434343;
+  background-color: #1f1f1f;
+}
+
+.dark-theme .menu-preview-horizontal {
+  background: #1f1f1f;
+}
+
+.dark-theme .menu-preview-header-simulation {
+  background: #262626;
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+
+.dark-theme .menu-preview-user-section {
+  background: #1a1a1a;
+  color: #bfbfbf;
+}
+
+.dark-theme .menu-preview-legend-horizontal {
+  background: #1a1a1a;
+  border-top-color: #434343;
+}
+
+.dark-theme .menu-preview-item:hover {
+  background-color: #262626;
+}
+
+.dark-theme .menu-preview-line::before,
+.dark-theme .menu-preview-line::after {
+  background-color: #434343;
+}
+
+.dark-theme .menu-preview-name {
+  color: #f0f0f0;
+}
+
+.dark-theme .menu-preview-item--new {
+  background-color: #162312;
+  border-left-color: #52c41a;
+}
+
+.dark-theme .menu-preview-item--new .menu-preview-name {
+  color: #95de64;
+}
+
+.dark-theme .menu-preview-item--modified {
+  background-color: #2b2111;
+  border-left-color: #faad14;
+}
+
+.dark-theme .menu-preview-item--modified .menu-preview-name {
+  color: #ffc53d;
+}
+
+.dark-theme .menu-preview-item--inactive {
+  background-color: #1a1a1a;
+  border-left-color: #595959;
+}
+
+.dark-theme .menu-preview-item--inactive .menu-preview-name {
+  color: #595959;
+}
+
+.dark-theme .menu-preview-item--has-changes {
+  background-color: #111a2c;
+  border-left-color: #1890ff;
+}
+
+.dark-theme .menu-preview-item--has-changes .menu-preview-name {
+  color: #69c0ff;
+}
+
+.dark-theme .menu-preview-item--divider {
+  background-color: #1a1a1a;
+  border-left-color: #1890ff;
+}
+
+.dark-theme .menu-preview-item--divider .ant-divider {
+  border-top-color: #69c0ff;
+}
+
+/* Dark theme overrides for Ant Design menu within the preview */
+.dark-theme .menu-preview-horizontal .ant-menu {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dark-theme .menu-preview-horizontal .ant-menu-submenu-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dark-theme .menu-preview-horizontal .ant-menu-submenu-title:hover {
+  color: #177ddc;
+}
+
+.dark-theme .menu-preview-horizontal .ant-menu-horizontal > .ant-menu-item:hover,
+.dark-theme .menu-preview-horizontal .ant-menu-horizontal > .ant-menu-submenu:hover {
+  border-bottom-color: #177ddc;
+  color: #177ddc;
+}
+
+.dark-theme .menu-preview-horizontal .ant-menu-submenu-arrow {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Dark theme for the test dropdown */
+.dark-theme .menu-preview-test-dropdown .ant-dropdown-menu-item:hover {
+  background-color: #262626;
+}

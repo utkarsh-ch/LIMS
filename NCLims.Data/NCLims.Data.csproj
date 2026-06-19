@@ -1,0 +1,146 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup Label="Globals">
+    <SccProjectName></SccProjectName>
+    <SccProvider></SccProvider>
+    <SccAuxPath></SccAuxPath>
+    <SccLocalPath></SccLocalPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Migrations_Orig\**" />
+    <Compile Remove="SqlScripts\Release Scripts\Archive\Iteration 99\**" />
+    <Compile Remove="SqlScripts\Release Scripts\Iteration 100\**" />
+    <Compile Remove="SqlScripts\Release Scripts\Iteration 15\**" />
+    <Compile Remove="SqlScripts\Release Scripts\Iteration 49\**" />
+    <Compile Remove="SqlScripts\Release Scripts\Iteration 72\**" />
+    <EmbeddedResource Remove="Migrations_Orig\**" />
+    <EmbeddedResource Remove="SqlScripts\Release Scripts\Archive\Iteration 99\**" />
+    <EmbeddedResource Remove="SqlScripts\Release Scripts\Iteration 100\**" />
+    <EmbeddedResource Remove="SqlScripts\Release Scripts\Iteration 15\**" />
+    <EmbeddedResource Remove="SqlScripts\Release Scripts\Iteration 49\**" />
+    <EmbeddedResource Remove="SqlScripts\Release Scripts\Iteration 72\**" />
+    <None Remove="Migrations_Orig\**" />
+    <None Remove="SqlScripts\Release Scripts\Archive\Iteration 99\**" />
+    <None Remove="SqlScripts\Release Scripts\Iteration 100\**" />
+    <None Remove="SqlScripts\Release Scripts\Iteration 15\**" />
+    <None Remove="SqlScripts\Release Scripts\Iteration 49\**" />
+    <None Remove="SqlScripts\Release Scripts\Iteration 72\**" />
+    <Compile Remove="SqlScripts\Release Scripts\Iteration 20\**" />
+    <EmbeddedResource Remove="SqlScripts\Release Scripts\Iteration 20\**" />
+    <None Remove="SqlScripts\Release Scripts\Iteration 20\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Migrations\20200914215000_alterPanelForCC.cs" />
+    <Compile Remove="Migrations\20200914215000_alterPanelForCC.Designer.cs" />
+    <Compile Remove="Migrations\20200922204958_alterLabForCC.cs" />
+    <Compile Remove="Migrations\20200922204958_alterLabForCC.Designer.cs" />
+    <Compile Remove="Migrations\20201008130635_alterSampleForCC.cs" />
+    <Compile Remove="Migrations\20201008130635_alterSampleForCC.Designer.cs" />
+    <Compile Remove="Migrations\20201008132226_alterSampleForCC.cs" />
+    <Compile Remove="Migrations\20201008132226_alterSampleForCC.Designer.cs" />
+    <Compile Remove="Migrations\20201027184132_alterLabBatchSampleView_LabBatchId.cs" />
+    <Compile Remove="Migrations\20201027184132_alterLabBatchSampleView_LabBatchId.Designer.cs" />
+    <Compile Remove="Migrations\20201027191049_alterLabBatchSampleView_LabBatchId2.cs" />
+    <Compile Remove="Migrations\20201027191049_alterLabBatchSampleView_LabBatchId2.Designer.cs" />
+    <Compile Remove="Migrations\20201027202246_LabBatchSampleView_2.cs" />
+    <Compile Remove="Migrations\20201027202246_LabBatchSampleView_2.Designer.cs" />
+    <Compile Remove="Migrations\20201204162633_alterLabBatchSampleView3.cs" />
+    <Compile Remove="Migrations\20201204162633_alterLabBatchSampleView3.Designer.cs" />
+    <Compile Remove="Migrations\20210211133642_alter_InstrumentTypeAnalyteLoq_Add_LoqExtractionVolume.cs" />
+    <Compile Remove="Migrations\20210211133642_alter_InstrumentTypeAnalyteLoq_Add_LoqExtractionVolume.Designer.cs" />
+    <Compile Remove="Migrations\20210212164830_alter_Add_LoqExtractionVolume.cs" />
+    <Compile Remove="Migrations\20210212164830_alter_Add_LoqExtractionVolume.Designer.cs" />
+    <Compile Remove="Migrations\20210212203703_alter_Add_LoqExtractionVolume.cs" />
+    <Compile Remove="Migrations\20210212203703_alter_Add_LoqExtractionVolume.Designer.cs" />
+    <Compile Remove="Migrations\20210305194525_alter_Sample_Remove_TestCategoryId.cs" />
+    <Compile Remove="Migrations\20210305194525_alter_Sample_Remove_TestCategoryId.Designer.cs" />
+    <Compile Remove="Migrations\20210305195634_alter_Sample_Remove_TestCategoryId.cs" />
+    <Compile Remove="Migrations\20210305195634_alter_Sample_Remove_TestCategoryId.Designer.cs" />
+    <Compile Remove="Migrations\20210419141801_clientLicenseType.cs" />
+    <Compile Remove="Migrations\20210419141801_clientLicenseType.Designer.cs" />
+    <Compile Remove="Migrations\20210419145824_clientLicenseType1.cs" />
+    <Compile Remove="Migrations\20210419145824_clientLicenseType1.Designer.cs" />
+    <Compile Remove="Migrations\20210419164229_clientLicenseType2.cs" />
+    <Compile Remove="Migrations\20210419164229_clientLicenseType2.Designer.cs" />
+    <Compile Remove="Migrations\20210420173502_qualtquantworkflow.cs" />
+    <Compile Remove="Migrations\20210420173502_qualtquantworkflow.Designer.cs" />
+    <Compile Remove="Migrations\20210420200525_nonuniquedbaname.cs" />
+    <Compile Remove="Migrations\20210420200525_nonuniquedbaname.Designer.cs" />
+    <Compile Remove="Migrations\20210427134203_qualfirst.cs" />
+    <Compile Remove="Migrations\20210427134203_qualfirst.Designer.cs" />
+    <Compile Remove="Migrations\20210506174623_clientlicensetype3.cs" />
+    <Compile Remove="Migrations\20210506174623_clientlicensetype3.Designer.cs" />
+    <Compile Remove="Migrations\20210506180315_clientlicensetype4.cs" />
+    <Compile Remove="Migrations\20210506180315_clientlicensetype4.Designer.cs" />
+    <Compile Remove="Migrations\20210506183738_clientlicensetype6.cs" />
+    <Compile Remove="Migrations\20210506183738_clientlicensetype6.Designer.cs" />
+    <Compile Remove="Migrations\20210713190739_alter_Sample_Servings.cs" />
+    <Compile Remove="Migrations\20210713190739_alter_Sample_Servings.Designer.cs" />
+    <Compile Remove="Migrations\20210707184536_alter_Client_ClientTypeId_Nullable.cs" />
+    <Compile Remove="Migrations\20210707184536_alter_Client_ClientTypeId_Nullable.Designer.cs" />
+    <Compile Remove="Migrations\20210707184813_alter_Client_ClientTypeId_Nullable.cs" />
+    <Compile Remove="Migrations\20210707184813_alter_Client_ClientTypeId_Nullable.Designer.cs" />
+    <Compile Remove="Migrations\20210707184948_alter_Client_ClientTypeId_Nullable.cs" />
+    <Compile Remove="Migrations\20210707184948_alter_Client_ClientTypeId_Nullable.Designer.cs" />
+    <Compile Remove="Migrations\20210709210852_alter_Client_State_License_Unique_Filter_LicenseNumber.cs" />
+    <Compile Remove="Migrations\20210709210852_alter_Client_State_License_Unique_Filter_LicenseNumber.Designer.cs" />
+    <Compile Remove="Migrations\20210709211637_alter_Client_State_License_Unique_Filter_LicenseNumber.cs" />
+    <Compile Remove="Migrations\20210709211637_alter_Client_State_License_Unique_Filter_LicenseNumber.Designer.cs" />
+    <Compile Remove="Migrations\20210712124320_alter_Client_ClientTypeId_Nullable.cs" />
+    <Compile Remove="Migrations\20210712124320_alter_Client_ClientTypeId_Nullable.Designer.cs" />
+    <Compile Remove="Migrations\20210712140951_alter_Client_ClientTypeId_Nullable.cs" />
+    <Compile Remove="Migrations\20210712140951_alter_Client_ClientTypeId_Nullable.Designer.cs" />
+    <Compile Remove="Migrations\20210712152040_alter_Client_ClientTypeId_Nullable.cs" />
+    <Compile Remove="Migrations\20210712152040_alter_Client_ClientTypeId_Nullable.Designer.cs" />
+    <Compile Remove="Migrations\20210712155757_alter_Client_ClientTypeId_Nullable.cs" />
+    <Compile Remove="Migrations\20210712155757_alter_Client_ClientTypeId_Nullable.Designer.cs" />
+    <Compile Remove="Migrations\20210712171004_alter_Client_Required.cs" />
+    <Compile Remove="Migrations\20210712171004_alter_Client_Required.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="SqlScripts\MapImportStateTablesToLims.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Core" Version="1.42.0" />
+    <PackageReference Include="Azure.Identity" Version="1.12.0" />
+    <PackageReference Include="LinqKit.Microsoft.EntityFrameworkCore" Version="8.1.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.8">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Emoji" Version="4.6.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.2" />
+    <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
+    <PackageReference Include="Serilog.Exceptions.EntityFrameworkCore" Version="8.4.0" />
+    <PackageReference Include="Serilog.Exceptions.SqlServer" Version="8.4.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="6.7.1" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+    <PackageReference Include="Telerik.DataSource" Version="3.0.1" />
+    <PackageReference Include="Z.EntityFramework.Plus.EFCore" Version="8.103.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NCLims.Models\NCLims.Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="SqlScripts\Release Scripts\Archive\Iteration 17\" />
+    <Folder Include="SqlScripts\Release Scripts\Archive\Iteration 21\" />
+    <Folder Include="SqlScripts\Release Scripts\Iteration 72\" />
+    <Folder Include="SqlScripts\Release Scripts\New Batch\" />
+  </ItemGroup>
+
+</Project>

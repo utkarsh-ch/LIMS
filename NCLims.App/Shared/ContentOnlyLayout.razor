@@ -1,0 +1,250 @@
+@using Blazored.Toast.Configuration
+@using NCLims.App.Pages
+@using NCLims.Business.Lims6000
+@using NCLims.Models.Lims6000
+@using TelerikIconType = Telerik.Blazor.IconType
+@using ToastIconType = Blazored.Toast.Configuration.IconType
+@inject NavigationManager NavigationManager
+
+@inherits LayoutComponentBase
+
+<div class="content-only-app @(IsDarkTheme ? "dark-theme" : "")">
+    <TelerikRootComponent IconType="TelerikIconType.Svg">
+        <BlazoredToasts Position="ToastPosition.BottomCenter"
+                        Timeout="3"
+                        IconType="ToastIconType.Blazored"
+                        SuccessClass="success-toast-override"
+                        SuccessIcon="fa fa-thumbs-up"
+                        RemoveToastsOnNavigation="true"
+                        ShowProgressBar="true" />
+
+        <CascadingValue Value="@ShowLoader" TValue="Action<bool>">
+            <div class="content-container">
+                @Body
+            </div>
+        </CascadingValue>
+    </TelerikRootComponent>
+</div>
+
+@code {
+    [Inject] protected ILayoutService LayoutService { get; set; } = null!;
+    [Inject] public IWebHostEnvironment WebHostEnvironment { get; set; }
+
+    bool LoaderVisible { get; set; }
+    bool IsDarkTheme { get; set; }
+
+    public void ShowLoader(bool visible)
+    {
+        LoaderVisible = visible;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        LayoutService.MainLayout = null; // No main layout for content-only rendering
+
+        // Check for theme query parameter from React app
+        var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
+        if (Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query).TryGetValue("theme", out var themeValues))
+        {
+            IsDarkTheme = themeValues.FirstOrDefault()?.ToLower() == "dark";
+        }
+
+        await base.OnInitializedAsync();
+    }
+}
+
+<style>
+    .content-only-app {
+        padding: 0;
+        margin: 0;
+        height: 100vh;
+        overflow: auto;
+    }
+
+    .content-container {
+        width: 100%;
+        height: 100%;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    /* Remove any default Blazor margins/padding */
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* ========================================
+       DARK THEME STYLES FOR EMBEDDED BLAZOR
+       ======================================== */
+
+    .content-only-app.dark-theme {
+        background-color: #141414;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .content-only-app.dark-theme .content-container {
+        background-color: #141414;
+    }
+
+    /* Telerik/Kendo Grid dark theme */
+    .content-only-app.dark-theme .k-grid {
+        background-color: #1f1f1f;
+        border-color: #303030;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .content-only-app.dark-theme .k-grid-header {
+        background-color: #262626;
+        border-color: #303030;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .content-only-app.dark-theme .k-grid-header th {
+        background-color: #262626;
+        border-color: #303030;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .content-only-app.dark-theme .k-grid td {
+        background-color: #1f1f1f;
+        border-color: #303030;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .content-only-app.dark-theme .k-grid tr:hover td,
+    .content-only-app.dark-theme .k-grid tr.k-hover td {
+        background-color: #262626 !important;
+    }
+
+    .content-only-app.dark-theme .k-grid tr.k-selected td,
+    .content-only-app.dark-theme .k-grid tr.k-selected:hover td {
+        background-color: #177ddc !important;
+    }
+
+    .content-only-app.dark-theme .k-grid .k-pager-wrap {
+        background-color: #1f1f1f;
+        border-color: #303030;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Telerik buttons dark theme */
+    .content-only-app.dark-theme .k-button {
+        background-color: #303030;
+        border-color: #434343;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .content-only-app.dark-theme .k-button:hover {
+        background-color: #434343;
+        border-color: #535353;
+    }
+
+    .content-only-app.dark-theme .k-button-primary,
+    .content-only-app.dark-theme .k-button.k-primary {
+        background-color: #177ddc;
+        border-color: #177ddc;
+        color: #fff;
+    }
+
+    .content-only-app.dark-theme .k-button-primary:hover,
+    .content-only-app.dark-theme .k-button.k-primary:hover {
+        background-color: #1890ff;
+        border-color: #1890ff;
+    }
+
+    /* Telerik inputs dark theme */
+    .content-only-app.dark-theme .k-input,
+    .content-only-app.dark-theme .k-textbox,
+    .content-only-app.dark-theme .k-dropdown,
+    .content-only-app.dark-theme .k-combobox,
+    .content-only-app.dark-theme .k-datepicker {
+        background-color: #1f1f1f;
+        border-color: #434343;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .content-only-app.dark-theme .k-input:focus,
+    .content-only-app.dark-theme .k-textbox:focus {
+        border-color: #177ddc;
+        box-shadow: 0 0 0 2px rgba(23, 125, 220, 0.2);
+    }
+
+    /* Card/Panel dark theme */
+    .content-only-app.dark-theme .k-card,
+    .content-only-app.dark-theme .card,
+    .content-only-app.dark-theme .panel {
+        background-color: #1f1f1f;
+        border-color: #303030;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Generic elements dark theme */
+    .content-only-app.dark-theme h1,
+    .content-only-app.dark-theme h2,
+    .content-only-app.dark-theme h3,
+    .content-only-app.dark-theme h4,
+    .content-only-app.dark-theme h5,
+    .content-only-app.dark-theme h6 {
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .content-only-app.dark-theme a {
+        color: #177ddc;
+    }
+
+    .content-only-app.dark-theme a:hover {
+        color: #1890ff;
+    }
+
+    .content-only-app.dark-theme table {
+        border-color: #303030;
+    }
+
+    .content-only-app.dark-theme th,
+    .content-only-app.dark-theme td {
+        border-color: #303030;
+    }
+
+    .content-only-app.dark-theme hr {
+        border-color: #303030;
+    }
+
+    /* Form labels dark theme */
+    .content-only-app.dark-theme label {
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Status badges dark theme */
+    .content-only-app.dark-theme .badge,
+    .content-only-app.dark-theme .k-badge {
+        background-color: #303030;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Scrollbar dark theme */
+    .content-only-app.dark-theme ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .content-only-app.dark-theme ::-webkit-scrollbar-track {
+        background: #1f1f1f;
+    }
+
+    .content-only-app.dark-theme ::-webkit-scrollbar-thumb {
+        background: #434343;
+        border-radius: 4px;
+    }
+
+    .content-only-app.dark-theme ::-webkit-scrollbar-thumb:hover {
+        background: #535353;
+    }
+
+    /* Toast notifications dark theme */
+    .content-only-app.dark-theme .blazored-toast {
+        background-color: #1f1f1f;
+        border-color: #303030;
+        color: rgba(255, 255, 255, 0.85);
+    }
+</style>

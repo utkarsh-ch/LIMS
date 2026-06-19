@@ -1,0 +1,39 @@
+﻿<TelerikLoaderContainer OverlayThemeColor="light"
+                        Visible="@Visible"
+                        Text="Loading..."
+                        Class="initial-data-loader"
+                        LoaderPosition="LoaderPosition.Top">
+    <Template>
+        <TelerikLoader Type="@LoaderType.InfiniteSpinner"
+                       Size="@(ThemeConstants.Loader.Size.Large)">
+        </TelerikLoader>
+        <div>Loading...</div>
+    </Template>
+</TelerikLoaderContainer>  
+
+@code
+{
+    [Parameter] public bool Visible { get; set; }
+}
+<style>
+    .initial-data-loader  {
+        color: #0069d9;
+        display: flex;
+        justify-content: center;
+    }    
+    .initial-data-loader .k-loader-container-overlay.k-overlay-light {
+        /*color: green;*/
+        background-color: white;
+        display: flex;
+        justify-content: center;
+    }
+    .k-loader-container-overlay.k-overlay-light {
+        /*color: green;*/
+        background-color:  white;
+    }
+    .k-loader-container {
+        /*color: green;*/
+        z-index: 100;
+    }
+</style>
+

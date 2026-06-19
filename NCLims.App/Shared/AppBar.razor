@@ -1,0 +1,122 @@
+﻿@page "/appbar/overview"
+@using NCLims.Data
+@using Microsoft.Extensions.Hosting
+@using DocumentFormat.OpenXml.Spreadsheet
+@inject NavigationManager NavigationManager
+@inject IWebHostEnvironment _env;
+@inject NCLimsContextFactory _ctxFactory;
+
+<div>
+    <TelerikAppBar ThemeColor="@ThemeConstants.AppBar.ThemeColor.Light" Class="app-bar-custom"
+                   PositionMode="AppBarPositionMode.Sticky" Position="AppBarPosition.Top">
+        <AppBarSection>
+            <TelerikButton Class="menu-btn py-2 px-1"
+                           Size="@ThemeConstants.Button.Size.Large"
+                           FillMode="flat"
+                           Icon="@SvgIcon.Menu"
+                           OnClick="RaiseMenuToggleEventAsync"></TelerikButton>
+            <div class="vertical-separator"></div>
+            <TelerikSvgIcon Icon="SvgIcon.Home" Class="home-icon breadcrumbs-item" />
+            <div class="vertical-separator"></div>
+        </AppBarSection>
+        <AppBarSection Class="appbar-section-breadcrumb flex-grow-1">
+            <div class="d-flex gap-4 justify-content-between align-items-center px-1">
+                <div class="d-flex">
+                    <div class="breadcrumbs-section">
+                        <div class="d-flex align-items-center">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    @{
+                                        if (Breadcrumbs != null)
+                                        {
+                                            var lastBreadcrumb = Breadcrumbs.LastOrDefault();
+
+                                            foreach (var breadcrumb in Breadcrumbs)
+                                            {
+                                                <li class="breadcrumb-item @(breadcrumb == lastBreadcrumb ? "active" : "")">
+                                                    @breadcrumb
+                                                </li>
+                                            }
+                                        }
+                                    }
+
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </AppBarSection>
+        <AppBarSection Class="appbar-action-section">
+            <div class="d-flex gap-3 align-items-center">
+                <div class="lab-selection py-1">
+                    <LabDisplay />
+                </div>
+                <div class="d-flex align-items-center">
+                    @if (WebHostEnvironment.EnvironmentName != "Production")
+                    {
+                        <div class="px-2 environment-summary">
+                            <EnvironmentSummary />
+                        </div>
+                    }
+                    <div class="vertical-separator"></div>
+                    <div class="px-1 appbar-action-buttons">
+                        <TelerikButton Class="notification-icon py-1" FillMode="flat" Icon="@SvgIcon.Bell" Title="Notices"></TelerikButton>
+                        <form action="Identity/Account/Logout" method="post" class="form-inline float-right">
+                            <TelerikButton FillMode="flat" Icon="@SvgIcon.Logout" Title="Logout"></TelerikButton>
+                        </form>
+                    </div>
+                    <div class="vertical-separator"></div>
+                    <UserProfileMenu />
+                </div>
+            </div>
+        </AppBarSection>
+    </TelerikAppBar>
+</div>
+
+<style>
+    .title {
+        display: block;
+        font-size: 10px;
+        margin: 0;
+    }
+
+    .production {
+        background-color: #0056b3;
+    }
+
+    .qa {
+        background-color: #ff0000;
+    }
+
+    .feature {
+        background-color: #800080;
+    }
+
+    .development {
+        background-color: #006400;
+    }
+
+    .breadcrumb {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin-bottom: 0px;
+        margin-left: 10px;
+        background: none;
+        font-size: 15px;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: ">";
+        padding: 0 8px;
+        color: #474b4e;
+        font-weight: 500;
+    }
+
+    .breadcrumb-item.active {
+        font-weight: 600;
+        color: #474b4e;
+    }
+
+</style>

@@ -1,0 +1,295 @@
+﻿@using Microsoft.FluentUI.AspNetCore.Components
+@using Log = Serilog.Log;
+@using JetBrains.Annotations
+@using NCLims.App.Pages
+@using DocumentFormat.OpenXml.Spreadsheet
+@using NCLims.Business.Lims6000
+
+<img src="https://static1.squarespace.com/static/5b4e0bc770e802facf27e787/t/5cd049007208440001ea86fc/1557154051187/White+Letters.png?format=1000w"
+     alt="NC Lab Logo" height="70" width="150" class="logo-in-sidebar">
+<div class="nav-menu">
+    <TelerikTreeView Class="textWhite" @ref="Tree" Data="@MenuItems" OnItemClick="HandleOnSelectedChange">
+        <TreeViewBindings>
+            <TreeViewBinding ParentIdField="ParentItemId">
+                <ItemTemplate>
+                    @{
+                        var naveMenuItem = context as NavMenuItemVm;
+
+
+                        <span class="k-treeview-leaf-text">
+                            <NCLims.App.Pages.NewBatch.Icon IconColor="white" IconExpression="@naveMenuItem.Icon" />
+                            <NCLims.App.Pages.NewBatch.Emoji EmojiExpression="@naveMenuItem.Icon" />
+
+                            @naveMenuItem.Name
+
+
+                            @if (@naveMenuItem.Value is not null)
+                            {
+                                <FluentBadge Circular="true" Class="text-subtitle" Appearance="Appearance.Accent" slot="end">
+                                    @naveMenuItem.Value
+                                </FluentBadge>
+                            }
+                        </span>
+
+                    }
+
+                </ItemTemplate>
+
+            </TreeViewBinding>
+
+        </TreeViewBindings>
+    </TelerikTreeView>
+
+    <!-- Link to React LIMS 6000 Client -->
+    <div style="padding: 16px; border-top: 1px solid #444;">
+        <a href="/client/" style="color: white; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+            <span class="fa fa-cog" aria-hidden="true"></span>
+            LIMS 6000 Client
+        </a>
+    </div>
+
+</div>
+
+<div class="@NavMenuCssClass" @onclick="ToggleNavMenu" style="display: none;">
+
+    <div>
+        <ul class="nav flex-column">
+            <li class="nav-item px-3">
+                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                    <span class="fa fa-home" aria-hidden="true"></span> Home
+                </NavLink>
+                <NavLink class="nav-link" href="clients">
+                    <span class="fa fa-users" aria-hidden="true"></span> Clients
+                </NavLink>
+            </li>
+            @if (Env.EnvironmentName.Equals("Development", StringComparison.InvariantCultureIgnoreCase)
+            || Env.EnvironmentName.Equals("QA", StringComparison.InvariantCultureIgnoreCase)
+            || Env.EnvironmentName.Equals("Feature", StringComparison.InvariantCultureIgnoreCase))
+            {
+                <li class="nav-item px-3">
+                    <NavLink class="nav-link pointer" @onclick="() => _expandSubNavBatchSandbox = !_expandSubNavBatchSandbox">
+                        <span class="@(_expandSubNavBatchSandbox ? "fa fa-caret-down" : "fa fa-caret-right")" aria-hidden="true"></span> Batch Sandbox
+                    </NavLink>
+                    @if (_expandSubNavBatchSandbox)
+                    {
+                        <ul class="nav flex-column">
+                            <li class="nav-item px-3">
+                                <NavLink class="nav-link" href="batch-maintenance/prep-batch-dashboard">
+                                    <span class="fa fa-file" aria-hidden="true"></span> Prep Batch
+                                </NavLink>
+                            </li>
+                            <li class="nav-item px-3">
+                                <NavLink class="nav-link" href="batch-maintenance/analytical-batch-dashboard">
+                                    <span class="fa fa-file" aria-hidden="true"></span> Analytical Batch
+                                </NavLink>
+                            </li>
+                        </ul>
+                    }
+                </li>
+                @if (Env.EnvironmentName.Equals("Development", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    <li class="nav-item px-3">
+                        <NavLink class="nav-link pointer" @onclick="() => _expandSubNavBatchQuickLink = !_expandSubNavBatchQuickLink">
+                            <span class="@(_expandSubNavBatchQuickLink ? "fa fa-caret-down" : "fa fa-caret-right")" aria-hidden="true"></span>Dev Quick Batch Links
+                        </NavLink>
+                        @if (_expandSubNavBatchQuickLink)
+                        {
+                            <ul class="nav flex-column">
+                                <li class="nav-item px-3">
+                                    <NavLink class="nav-link" href="batch-maintenance/prep-batch-assign-samples/16">
+                                        <span class=" fa fa-list-ul" aria-hidden="true"></span>Assign Samples To Prep
+                                    </NavLink>
+                                </li>
+                                <li class="nav-item px-3">
+                                    <NavLink class="nav-link" href="batch-maintenance/analytical-batch-in-process/21">
+                                        <span class=" fa fa-list-ul" aria-hidden="true"></span>Assign Prep Batches to Analytical
+                                    </NavLink>
+                                </li>
+                            </ul>
+                        }
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+</div>
+
+
+<div class="@NavMenuCssClass" @onclick="ToggleNavMenu" style="display: none">
+    <ul class="nav flex-column">
+        <li class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="fa fa-home" aria-hidden="true"></span> Home
+            </NavLink>
+        </li>
+        <li class="nav-item px-3">
+            <NavLink class="nav-link" href="clients">
+                <span class="fa fa-users" aria-hidden="true"></span> Clients
+            </NavLink>
+        </li>
+        <li class="nav-item px-3">
+            <NavLink class="nav-link">
+                <span class="fa fa-caret-down" aria-hidden="true"></span> Manifests
+            </NavLink>
+            <ul class="nav flex-column">
+                @if (_isMichigan)
+                {
+                    <li class="nav-item px-3">
+                        <NavLink class="nav-link" href="MetrcManifests">
+                            <span class="fa fa-truck" aria-hidden="true"></span>Metrc Receiving
+                        </NavLink>
+                    </li>
+                }
+                <li class="nav-item px-3">
+                    <NavLink class="nav-link" href="Manifests">
+                        <span class="fa fa-truck" aria-hidden="true"></span>Manifests
+                    </NavLink>
+                </li>
+            </ul>
+        </li>
+        <li class="nav-item px-3">
+            <NavLink class="nav-link" href="batchworkflow">
+                <span class=" fa fa-list-ul" aria-hidden="true"></span> Batch&nbspWorkflow
+            </NavLink>
+        </li>
+        <li class="nav-item px-3">
+            <NavLink class="nav-link" href="sampleQueue">
+                <span class="fa fa-tasks" aria-hidden="true"></span> Sample&nbspQueue
+            </NavLink>
+        </li>
+        <li class="nav-item px-3">
+            <NavLink class="nav-link" href="FileLogs">
+                <span class="fa fa-file" aria-hidden="true"></span> Logs
+            </NavLink>
+        </li>
+        <li class="nav-item px-3">
+            <NavLink class="nav-link pointer" @onclick="()=>_expandSubNavAdmin = !_expandSubNavAdmin">
+                <span class="@(_expandSubNavAdmin ? "fa fa-caret-down":"fa fa-caret-right")" aria-hidden="true"></span> Admin
+            </NavLink>
+            @if (_expandSubNavAdmin)
+            {
+                <ul class="nav flex-column">
+                    <li class="nav-item px-3">
+                        <NavLink class="nav-link" href="BulkExport">
+                            <span class="fa fa-file" aria-hidden="true"></span>Export
+                        </NavLink>
+                    </li>
+                    @if (_isAdmin)
+                    {
+                        <li class="nav-item px-3">
+                            <NavLink class="nav-link" href="Users">
+                                <span class="fa fa-file" aria-hidden="true"></span>Users
+                            </NavLink>
+                        </li>
+                        <li class="nav-item px-3">
+                            <NavLink class="nav-link" href="SudokuTables">
+                                <span class="fa fa-file" aria-hidden="true"></span>Sudoku Tables
+                            </NavLink>
+                        </li>
+                    }
+                </ul>
+            }
+        </li>
+
+        @if (Env.EnvironmentName.Equals("Development", StringComparison.InvariantCultureIgnoreCase)
+        || Env.EnvironmentName.Equals("QA", StringComparison.InvariantCultureIgnoreCase)
+        || Env.EnvironmentName.Equals("Feature", StringComparison.InvariantCultureIgnoreCase))
+        {
+            <li class="nav-item px-3">
+                <NavLink class="nav-link pointer" @onclick="() => _expandSubNavBatchSandbox = !_expandSubNavBatchSandbox">
+                    <span class="@(_expandSubNavBatchSandbox ? "fa fa-caret-down" : "fa fa-caret-right")" aria-hidden="true"></span> Batch Sandbox
+                </NavLink>
+                @if (_expandSubNavBatchSandbox)
+                {
+                    <ul class="nav flex-column">
+                        <li class="nav-item px-3">
+                            <NavLink class="nav-link" href="batch-maintenance/prep-batch-dashboard">
+                                <span class="fa fa-file" aria-hidden="true"></span> Prep Batch
+                            </NavLink>
+                        </li>
+                        <li class="nav-item px-3">
+                            <NavLink class="nav-link" href="batch-maintenance/analytical-batch-dashboard">
+                                <span class="fa fa-file" aria-hidden="true"></span> Analytical Batch
+                            </NavLink>
+                        </li>
+                    </ul>
+                }
+            </li>
+            @if (Env.EnvironmentName.Equals("Development", StringComparison.InvariantCultureIgnoreCase))
+            {
+                <li class="nav-item px-3">
+                    <NavLink class="nav-link pointer" @onclick="() => _expandSubNavBatchQuickLink = !_expandSubNavBatchQuickLink">
+                        <span class="@(_expandSubNavBatchQuickLink ? "fa fa-caret-down" : "fa fa-caret-right")" aria-hidden="true"></span>Dev Quick Batch Links
+                    </NavLink>
+                    @if (_expandSubNavBatchQuickLink)
+                    {
+                        <ul class="nav flex-column">
+                            <li class="nav-item px-3">
+                                <NavLink class="nav-link" href="batch-maintenance/prep-batch-assign-samples/16">
+                                    <span class=" fa fa-list-ul" aria-hidden="true"></span>Assign Samples To Prep
+                                </NavLink>
+                            </li>
+                            <li class="nav-item px-3">
+                                <NavLink class="nav-link" href="batch-maintenance/analytical-batch-in-process/21">
+                                    <span class=" fa fa-list-ul" aria-hidden="true"></span>Assign Prep Batches to Analytical
+                                </NavLink>
+                            </li>
+                        </ul>
+                    }
+                </li>
+            }
+        }
+    </ul>
+</div>
+
+<style>
+    .fa, .fas, .far, .fal, .fad, .fab {
+        width: 2rem;
+    }
+
+    .logo-in-sidebar {
+        margin-top: 12px;
+        margin-bottom: 20px;
+        margin-left: 36px;
+    }
+
+    .pointer {
+        cursor: pointer;
+    }
+
+    .textWhite {
+        color: #d7d7d7;
+    }
+
+    .k-treeview-leaf-text {
+        color: #d7d7d7;
+    }
+
+    .k-treeview-item:hover {
+        Cursor: pointer;
+    }
+
+    div li.k-treeview-item {
+        border-bottom: 1px solid var(--hr-divider-color);
+    }
+
+    ul .k-treeview-group > .k-treeview-item {
+        border-bottom: none !important;
+    }
+
+    .k-treeview-item:last-child {
+        border-bottom: none !important;
+    }
+
+    .k-treeview-leaf {
+        border-bottom: none;
+    }
+
+        .k-treeview-leaf:hover {
+            background-color: unset !important;
+        }
+
+        .k-treeview-leaf:focus, .k-treeview-leaf.k-focus {
+            box-shadow: none;
+        }
+</style>

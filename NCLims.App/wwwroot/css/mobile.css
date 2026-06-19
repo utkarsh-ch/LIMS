@@ -1,0 +1,41 @@
+@media screen and (max-width: 596px) {
+    .mobile-view {
+        display: block;
+    }
+
+    .web-view {
+        display: none;
+    }
+    .mobile-screen .card {
+        width: 100% !important;
+    }
+   header .navbar-toggler{
+        display:none;
+    }
+    .hidden{
+        display: none;
+    }
+    .logout-mobile {
+        padding: 0px;
+        color:#d7d7d7 !important;
+        font-size: 0.9rem;
+    }
+    .mobile-view.top-row {
+        padding: 10px;
+    }
+    .mobile-user {
+        color: white;
+        padding: 10px;
+        font-size: 3.5vw;
+    }
+}
+
+@media screen and (min-width: 598px) {
+    .web-view {
+        display: block;
+    }
+
+    .mobile-view {
+        /* display: none; */
+    }
+}

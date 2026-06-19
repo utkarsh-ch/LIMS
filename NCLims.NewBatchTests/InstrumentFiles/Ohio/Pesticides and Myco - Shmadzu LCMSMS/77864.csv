@@ -1,0 +1,43 @@
+[Compound Table],,,,,,,,
+Sample Name,Data File Name,Concentration,Name,Weight (G),Volume (L),Dilution,Rep. Number,Analyst
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,20,Daminozide,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,19,Flonicamid,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,17,Thiamethoxam,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,20,Imidacloprid,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,22,Dimethoate,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,19,Aflatoxin-G2,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,20,Aldicarb,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,17,Aflatoxin-G1,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,20,Aflatoxin-B2,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,19,Aflatoxin-B1,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,19,Dichlorvos,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,20,Fludioxonil,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,17,Paclobutrazol,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,17,Myclobutanil,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,21,Bifenazate,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,17,Ochratoxin-M+H,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,17,Spirotetramat,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,21,Spinosyn A,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,19,Diazinon,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,17,Spinosyn D,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,18,Trifloxystrobin,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,20,Piperonyl Butoxide,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,17,Etoxazole,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,21,Pyrethrin I,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,20,Cyfluthrin,0.5468,0.005,1,3,DS
+77864,C:\LabSolutions\Data\Pesticides\2021 pest\210312\3122021_43948_034.lcd,18,AbamectinB1a,0.5468,0.005,1,3,DS
+[Group Table],,,,,,,,
+Group ID,Group Name,Total Concentration,,,,,,
+1,Spinosad,8,,,,,,
+[Header Table],,,,,,,,
+Instrument Name,CY69BZ2-Instrument1,,,,,,,
+Acquisition Date Time,3/13/2021,,,,,,,
+Sample Name,77864,,,,,,,
+[Instrument Config Table],,,,,,,,
+Device Id,Device Name,ROM Version,Serial Number,,,,,
+NA,MS,NA,O11105750079US,,,,,
+NA,SIL-40C XR,1.05,L22215700250,,,,,
+NA,SCL-40,1.21,L22105700200,,,,,
+NA,LC-40B XR,1.03,L22145700179,,,,,
+NA,LC-40B XR,1.03,L22145700179,,,,,
+NA,CTO-40C,1,L22245750002,,,,,

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="NCLims.Models.NewBatch.BatchSop" Collapsed="true">
+    <Position X="1" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IEAAAAAAACAAAIAIAAAAgAQQAAAAAQACAQACAAEAAAA=</HashCode>
+      <FileName>NewBatch\BatchSop.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="SopProcedures" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.SopProcedure">
+    <Position X="2.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAABAAAAgAAAAAACAAAIACAAA=</HashCode>
+      <FileName>NewBatch\SopProcedure.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="SopProcedureItems" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.SopProcedureItem">
+    <Position X="3.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAAAAgAAAAAAAAEACAAQAAAAAAAAAACAAAAAA=</HashCode>
+      <FileName>NewBatch\SopProcedureItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

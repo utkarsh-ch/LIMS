@@ -1,0 +1,170 @@
+﻿@using Blazored.Toast.Configuration
+@using NCLims.App.Pages
+@using NCLims.Business.Lims6000
+@using NCLims.Models.Lims6000
+@using TelerikIconType = Telerik.Blazor.IconType
+@using ToastIconType = Blazored.Toast.Configuration.IconType
+
+@inherits LayoutComponentBase
+
+<div class="app">
+    <TelerikRootComponent IconType="TelerikIconType.Svg">
+        <BlazoredToasts Position="ToastPosition.BottomCenter"
+                        Timeout="3"
+                        IconType="ToastIconType.Blazored"
+                        SuccessClass="success-toast-override"
+                        SuccessIcon="fa fa-thumbs-up"
+                        RemoveToastsOnNavigation="true"
+                        ShowProgressBar="true" />
+
+        <CascadingValue Value="@ShowLoader" TValue="Action<bool>">
+            <CascadingValue Value="@ArbitratorVisible" TValue="bool">
+                <CascadingValue Value="@MainLayout" TValue="MainLayoutNCLims3">
+                    @*                     <div>
+                    <TelerikToggleButton @bind-Selected="@ArbitratorVisible"><strong>@(ArbitratorVisible ? "Visible" : "Hidden") </strong></TelerikToggleButton>
+                    </div> *@
+                    <div class="app_bar">
+                        @* <AppBar @ref="NCLimsAppBar" OnMenuToggleEventCallback="ToggleMenu"/> *@
+                    </div>
+                    <div class="main page">
+                        <div class="@MenuClass">
+                            <NavMenu2 MainLayout="@MainLayout" MenuItems="@MenuItems" />
+                        </div>
+
+                        <div class="body-container flex-grow-1">
+                            <NavMenuArbitrator @ref="MenuArbitrator"></NavMenuArbitrator>
+                            <div class="page-body">
+                                <AppBar @ref="NCLimsAppBar" OnMenuToggleEventCallback="ToggleMenu" />
+                                @* <h4 class="mb-3 ml-2">@_breadCrumbName</h4> *@
+                                <div class="main-body px-2">
+                                    @Body
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </CascadingValue>
+            </CascadingValue>
+        </CascadingValue>
+    </TelerikRootComponent>
+    @if (MenuItems != null)
+    {
+        <UrlManagerComponent MainLayout="@MainLayout" MenuItems="@MenuItems"></UrlManagerComponent>
+    }
+</div>
+
+@code {
+    [Inject] protected ILayoutService LayoutService { get; set; } = null!;
+    [Inject] public IWebHostEnvironment WebHostEnvironment { get; set; }
+    [Inject] private INavMenuService NavMenuService { get; set; }
+    [Inject] private IUserDetailService UserDetailService { get; set; }
+
+    [Parameter] public string Breadcrumb { get; set; } = "Home";
+    public List<NavMenuItemVm> MenuItems { get; set; }
+    bool LoaderVisible { get; set; } // show and hide the shared loading sign from all pages
+    private MainLayoutNCLims3 MainLayout { get; set; }
+    private string MenuClass { get; set; } = "menu open sidebar";
+    private AppBar NCLimsAppBar { get; set; }
+    public NavMenuArbitrator MenuArbitrator { get; set; }
+    public bool ArbitratorVisible = false;
+    private string _breadCrumbName;
+
+    public void ShowLoader(bool visible)
+    {
+        LoaderVisible = visible;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        MainLayout = this;
+        LayoutService.MainLayout = this;
+
+        if (UserDetailService.Lab != null)
+            MenuItems = await NavMenuService.GetNavMenu(NavMenuKey.MainNavMenu);
+
+        await base.OnInitializedAsync();
+    }
+
+    public void UpdateLayoutBreadcrumb(List<string> breadcrumbs, string name)
+    {
+        _breadCrumbName = name;
+        NCLimsAppBar.UpdateLayoutBreadcrumb(breadcrumbs);
+        StateHasChanged();
+    }
+
+    public void UpdateLayoutPageTitle(string message)
+    {
+        NCLimsAppBar.PageTitle = message;
+    }
+
+    private void ToggleMenu()
+    {
+        MenuClass = MenuClass == "menu sidebar" ? "menu open sidebar" : "menu sidebar";
+    }
+}
+
+<style>
+    .app {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh);
+    }
+
+    .app_bar {
+        position: sticky;
+        top: 0;
+        /*         background-color: #333;
+                    color: white;
+                    padding: 10px; */
+        z-index: 1;
+    }
+
+    .menu {
+        max-width: 0;
+        overflow: hidden;
+        transition: max-width 0.75s;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+        .menu.open {
+            overflow: auto;
+            overflow-x: auto;
+            overflow-y: auto;
+            padding: 0 !important;
+            transition: max-width 0.75s;
+            max-width: 100%;
+        }
+
+            .menu.open.sidebar {
+                min-width: 280px;
+                height: 100vh;
+                max-width: 300px;
+            }
+
+            .menu.open.sidebar {
+                -ms-overflow-style: none; /* Internet Explorer 10+ */
+                scrollbar-width: none; /* Firefox */
+            }
+
+                .menu.open.sidebar::-webkit-scrollbar {
+                    display: none !important; /* Safari and Chrome */
+                }
+
+    .page {
+        display: flex;
+        flex-grow: 1;
+    }
+
+
+    .page-body {
+        flex-grow: 1; /* Allow it to grow and fill remaining space */
+        overflow: auto; /* Add scroll if content overflows */
+        padding: 0px; /* Add padding as needed *        /* transition: margin-left 0.75s; */
+        height: 100vh;
+    }
+
+    .menu.open ~ .page-body {
+        /*margin-left: 250px; */ /* Adjust to match menu width */
+    }
+
+</style>

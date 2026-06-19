@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="NCLims.Models.NewBatch.Batch" Collapsed="true">
+    <Position X="6" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAIAAAAACAAAACAAAAAAAAAAAAAAAAAQAAAgAEAAAg=</HashCode>
+      <FileName>NewBatch\Batch.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.PrepBatch" Collapsed="true">
+    <Position X="6" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAAIAEAAAABAAgAAAAAAAAAAAAwAQAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\Batch.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="PrepBatchSop" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.AnalyticalBatch" Collapsed="true">
+    <Position X="6" Y="4.25" Width="1.75" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.Batch" ManuallyRouted="true">
+      <Path>
+        <Point X="6.75" Y="1.941" />
+        <Point X="6.75" Y="2.5" />
+        <Point X="8.365" Y="2.5" />
+        <Point X="8.365" Y="3.875" />
+        <Point X="6.875" Y="3.875" />
+        <Point X="6.875" Y="4.25" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>EAAAAEAgAAAAAAAgAAAAAACAAAAgAAIAAAQAAAAAAAA=</HashCode>
+      <FileName>NewBatch\Batch.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="AnalyticalBatchSop" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.ReagentPrepLogBatch" Collapsed="true">
+    <Position X="6" Y="5.75" Width="2" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.Batch" ManuallyRouted="true">
+      <Path>
+        <Point X="6.75" Y="1.941" />
+        <Point X="6.75" Y="2.5" />
+        <Point X="8.427" Y="2.5" />
+        <Point X="8.427" Y="5.375" />
+        <Point X="7" Y="5.375" />
+        <Point X="7" Y="5.75" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAIAAAAAAAEAAKAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\Batch.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="ReagentPrepLogBatchSop" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.BatchSop" Collapsed="true">
+    <Position X="2" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IEAAAAAAACAAAIAIAAAAgAQQAAAAAQACAQACAAEAAAA=</HashCode>
+      <FileName>NewBatch\BatchSop.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.PrepBatchSop" Collapsed="true">
+    <Position X="2" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAgAAgAAAAAAEQACAAAoAAAAAAAEAgAAAAAAAE=</HashCode>
+      <FileName>NewBatch\PrepBatchSop.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.AnalyticalBatchSop" Collapsed="true">
+    <Position X="2" Y="4.25" Width="1.75" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.BatchSop" ManuallyRouted="true">
+      <Path>
+        <Point X="2.75" Y="1.941" />
+        <Point X="2.75" Y="2.5" />
+        <Point X="1.49" Y="2.5" />
+        <Point X="1.49" Y="3.875" />
+        <Point X="2.875" Y="3.875" />
+        <Point X="2.875" Y="4.25" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAiQAIABAAAAAJCAAGAEAAAEiECgRCAAA=</HashCode>
+      <FileName>NewBatch\AnalyticalBatchSop.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.ReagentPrepLogBatchSop" Collapsed="true">
+    <Position X="2" Y="5.75" Width="2" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.BatchSop" ManuallyRouted="true">
+      <Path>
+        <Point X="2.75" Y="1.941" />
+        <Point X="2.75" Y="2.5" />
+        <Point X="1.5" Y="2.5" />
+        <Point X="1.5" Y="5.375" />
+        <Point X="3" Y="5.375" />
+        <Point X="3" Y="5.75" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAACAAAAQAAIAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>NewBatch\ReagentPrepLogBatchSop.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

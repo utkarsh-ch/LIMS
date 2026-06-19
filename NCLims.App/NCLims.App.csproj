@@ -1,0 +1,217 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup Label="Globals">
+    <SccProjectName></SccProjectName>
+    <SccProvider></SccProvider>
+    <SccAuxPath></SccAuxPath>
+    <SccLocalPath></SccLocalPath>
+    <Configurations>Debug;Release;DebugAzure</Configurations>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <UserSecretsId>aspnet-NCLims-71C12B46-7937-4660-AB95-AF84FDE24434</UserSecretsId>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\NCTL Michigan CoA Template - PJLA.pdf" />
+    <None Remove="Resources\NCTL Ohio CoA Template - PJLA.pdf" />
+    <None Remove="Resources\NCTL Watermark.png" />
+    <None Remove="Resources\PJLA Logo - North Coast.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\NCTL Michigan CoA Template - PJLA.pdf" />
+    <EmbeddedResource Include="Resources\NCTL Ohio CoA Template - PJLA.pdf" />
+    <EmbeddedResource Include="Resources\NCTL Watermark.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\PJLA Logo - North Coast.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Areas\Identity\Pages\Account\ForgotPassword.cshtml" />
+    <None Include="Areas\Identity\Pages\Account\ForgotPasswordConfirmation.cshtml" />
+    <None Include="Areas\Identity\Pages\Account\Login.cshtml" />
+    <None Include="Areas\Identity\Pages\Account\LogOut.cshtml" />
+    <None Include="Areas\Identity\Pages\Account\Manage\Disable2fa.cshtml" />
+    <None Include="Areas\Identity\Pages\Account\Manage\EnableAuthenticator.cshtml" />
+    <None Include="Areas\Identity\Pages\Account\Manage\TwoFactorAuthentication.cshtml" />
+    <None Include="Areas\Identity\Pages\Account\Manage\_StatusMessage.cshtml" />
+    <None Include="Areas\Identity\Pages\Account\ResetPassword.cshtml" />
+    <None Include="Areas\Identity\Pages\Account\ResetPasswordConfirmation.cshtml" />
+    <None Include="Areas\Identity\Pages\Shared\_LoginPartial.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.Identity" Version="1.12.0" />
+    <PackageReference Include="Blazored.FluentValidation" Version="2.2.0" />
+    <PackageReference Include="Blazored.Modal" Version="7.3.1" />
+    <PackageReference Include="Blazored.Toast" Version="4.2.1" />
+    <PackageReference Include="BlazorPro.Spinkit" Version="1.2.0" />
+    <PackageReference Include="CurrieTechnologies.Razor.Clipboard" Version="1.6.0" />
+    <PackageReference Include="FluentDateTime" Version="3.0.0" />
+    <PackageReference Include="FluentValidation" Version="11.9.2" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.9.2" />
+    <PackageReference Include="LinqKit.Microsoft.EntityFrameworkCore" Version="8.1.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication" Version="2.1.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.DataAnnotations.Validation" Version="3.2.0-rc1.20223.4" />
+    <PackageReference Include="Microsoft.Azure.SignalR" Version="1.27.0" />
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components" Version="4.12.1" />
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Icons" Version="4.12.1" />
+    <PackageReference Include="Microsoft.Net.Http.Headers" Version="8.0.8" />
+    <PackageReference Include="Microsoft.NET.StringTools" Version="17.11.4" />
+    <PackageReference Include="morelinq" Version="4.3.0" />
+    <PackageReference Include="NuGet.Common" Version="6.11.0" />
+    <PackageReference Include="SendGrid" Version="9.29.3" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.2" />
+    <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
+    <PackageReference Include="Serilog.Exceptions.EntityFrameworkCore" Version="8.4.0" />
+    <PackageReference Include="Serilog.Exceptions.SqlServer" Version="8.4.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="6.7.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.3.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="7.3.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Filters" Version="8.0.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="7.3.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="7.3.1" />
+    <PackageReference Include="Telerik.SvgIcons" Version="3.0.0" />
+    <PackageReference Include="Telerik.UI.for.Blazor" Version="6.2.0" />
+    <PackageReference Include="Z.EntityFramework.Plus.EFCore" Version="8.103.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.8">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Lims6000.ClientUIApiBusiness\Lims6000.ClientUIApiBusiness.csproj" />
+    <ProjectReference Include="..\NCLims.Business\NCLims.Business.csproj" />
+    <ProjectReference Include="..\NCLims.ClientApiBusiness\NCLims.ClientApiBusiness.csproj" />
+    <ProjectReference Include="..\NCLims.ConfidentCannabisApi\NCLims.ConfidentCannabisApi.csproj" />
+    <ProjectReference Include="..\NCLims.Data\NCLims.Data.csproj" />
+    <ProjectReference Include="..\NCLims.MetrcApi\NCLims.MetrcApi.csproj" />
+    <ProjectReference Include="..\NCLims.Models\NCLims.Models.csproj" />
+    <ProjectReference Include="..\NCLims.Utilities\NCLims.Utilities.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Shared\LoginDisplay - Copy - Copy.razor.cs">
+      <DependentUpon>LoginDisplay - Copy.razor.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Shared\LoginDisplay - Copy.razor.cs">
+      <DependentUpon>LoginDisplay.razor.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+	<ItemGroup>
+		<None Update="Resources\NCTL Michigan Marijuana COA Template Watermarked and ISO.pdf">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+  <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="4" /></VisualStudio></ProjectExtensions>
+
+  <!-- Build React Client App -->
+  <Target Name="BuildReactClient" BeforeTargets="CopyReactClientForDevelopment" Condition="'$(Configuration)' == 'Debug'">
+    <Message Text="Building React client application..." Importance="high" />
+    <Exec Command="npm run build" WorkingDirectory="..\Lims6000.ClientUIApp\" />
+  </Target>
+
+  <!-- Build Customer Portal App -->
+  <Target Name="BuildCustomerPortal" BeforeTargets="CopyReactClientForDevelopment" Condition="'$(Configuration)' == 'Debug'">
+    <Message Text="Building Customer Portal application..." Importance="high" />
+    <Exec Command="npm run build" WorkingDirectory="..\Lims6000.CustomerPortalUIApp\" />
+  </Target>
+
+  <!-- Copy React Client App for Development -->
+  <Target Name="CopyReactClientForDevelopment" BeforeTargets="Build" Condition="'$(Configuration)' == 'Debug'">
+    <ItemGroup>
+      <DistFiles Include="..\Lims6000.ClientUIApp\dist\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(DistFiles)" DestinationFiles="@(DistFiles->'wwwroot\client\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- Publish React Client App -->
+  <Target Name="PublishReactClient" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <DistFiles Include="..\Lims6000.ClientUIApp\dist\**\*.*" />
+      <ResolvedFileToPublish Include="@(DistFiles)">
+        <RelativePath>wwwroot\client\%(DistFiles.RecursiveDir)%(DistFiles.Filename)%(DistFiles.Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+
+  <!-- Build Customer Portal for Publishing (creates dist folder but doesn't include in NCLims.App publish) -->
+  <Target Name="BuildCustomerPortalForPublish" AfterTargets="PublishReactClient">
+    <Message Text="Building Customer Portal application for separate deployment..." Importance="high" />
+    <Exec Command="npm ci" WorkingDirectory="..\Lims6000.CustomerPortalUIApp\" Condition="!Exists('..\Lims6000.CustomerPortalUIApp\node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="..\Lims6000.CustomerPortalUIApp\" />
+    <Message Text="Customer Portal built successfully. Output in: ..\Lims6000.CustomerPortalUIApp\dist" Importance="high" />
+  </Target>
+
+  <!-- Deploy Customer Portal to Separate Azure Web App after Publish -->
+  <!-- 
+    IMPORTANT: To enable automatic deployment of Customer Portal to a separate Azure Web App:
+    
+    1. Create a new Azure Web App for the Customer Portal (e.g., lims6000-portal)
+    2. Configure it as a Static Web App or configure with appropriate rewrite rules
+    3. Set the following MSBuild properties in your publish profile or as environment variables:
+       - CustomerPortalWebAppName: The name of your Customer Portal Azure Web App
+       - CustomerPortalResourceGroup: The resource group containing the Customer Portal Web App
+       - CustomerPortalDeploymentUser: The deployment username (from Azure Portal > Deployment Center)
+       - CustomerPortalDeploymentPassword: The deployment password (from Azure Portal > Deployment Center)
+    
+    4. Or add these to your .pubxml file:
+       <CustomerPortalWebAppName>your-portal-webapp-name</CustomerPortalWebAppName>
+       <CustomerPortalResourceGroup>your-resource-group</CustomerPortalResourceGroup>
+       
+    5. The Customer Portal will be automatically deployed when you publish NCLims.App
+  -->
+  <Target Name="DeployCustomerPortal" AfterTargets="AfterPublish" Condition="'$(CustomerPortalWebAppName)' != '' AND '$(IsPublishing)' == 'true'">
+    <PropertyGroup>
+      <CustomerPortalDistPath>..\Lims6000.CustomerPortalUIApp\dist</CustomerPortalDistPath>
+      <CustomerPortalZipPath>$(PublishDir)customerportal.zip</CustomerPortalZipPath>
+    </PropertyGroup>
+    
+    <Message Text="Deploying Customer Portal to Azure Web App: $(CustomerPortalWebAppName)" Importance="high" />
+    
+    <!-- Create a zip file of the Customer Portal dist folder -->
+    <ZipDirectory 
+      SourceDirectory="$(CustomerPortalDistPath)" 
+      DestinationFile="$(CustomerPortalZipPath)" 
+      Overwrite="true" />
+    
+    <!-- Deploy using Azure CLI or Kudu API -->
+    <!-- Option 1: Using Azure CLI (requires Azure CLI installed and authenticated) -->
+    <Exec Command="az webapp deployment source config-zip --resource-group $(CustomerPortalResourceGroup) --name $(CustomerPortalWebAppName) --src $(CustomerPortalZipPath)" 
+          Condition="'$(UseAzureCLI)' == 'true'"
+          ContinueOnError="false" />
+    
+    <!-- Option 2: Using Kudu ZIP Deploy API (uses deployment credentials) -->
+    <Exec Command="curl -X POST -u $(CustomerPortalDeploymentUser):$(CustomerPortalDeploymentPassword) https://$(CustomerPortalWebAppName).scm.azurewebsites.net/api/zipdeploy -T $(CustomerPortalZipPath)" 
+          Condition="'$(UseAzureCLI)' != 'true' AND '$(CustomerPortalDeploymentUser)' != ''"
+          ContinueOnError="false" />
+    
+    <Message Text="Customer Portal deployed successfully to: https://$(CustomerPortalWebAppName).azurewebsites.net" Importance="high" />
+    
+    <!-- Clean up the zip file -->
+    <Delete Files="$(CustomerPortalZipPath)" />
+  </Target>
+</Project>

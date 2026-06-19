@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="NCLims.Models.NewBatch.BatchSop" Collapsed="true">
+    <Position X="0.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IEAAAAAAACAAAIAIAAAAgAQQAAAAAQACAQACAAEAAAA=</HashCode>
+      <FileName>NewBatch\BatchSop.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="SopFields" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.SopField" Collapsed="true">
+    <Position X="1.75" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAEEAAgAAEAAAAAAABAAAUAAAgAAgAAAAAIgIACAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="BatchObjects" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.SingleValueSopField" Collapsed="true">
+    <Position X="1.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.DateTimeSopField" Collapsed="true">
+    <Position X="1.75" Y="9" Width="1.5" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.SingleValueSopField" ManuallyRouted="true">
+      <Path>
+        <Point X="2.5" Y="4.191" />
+        <Point X="2.5" Y="4.887" />
+        <Point X="1.55" Y="4.887" />
+        <Point X="1.55" Y="8.7" />
+        <Point X="2.5" Y="8.7" />
+        <Point X="2.5" Y="9" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAQAAAAAAAACAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.DoubleSopField" Collapsed="true">
+    <Position X="1.75" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAQAAAAABAAAAAACAAAAAAAAAAAEAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssetSopField" Collapsed="true">
+    <Position X="1.75" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAQAAKAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.InstrumentTypeSopField" Collapsed="true">
+    <Position X="1.75" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAACEAAAEAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.SopEnumSopField" Collapsed="true">
+    <Position X="1.75" Y="10.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAACAAAAAAAAAAAAAAAgAAACAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.UserSopField" Collapsed="true">
+    <Position X="1.75" Y="12.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAAAAAIAAAAAAAAAAAACAAAAQAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.TextSopField" Collapsed="true">
+    <Position X="1.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\SopField.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.Batch" Collapsed="true">
+    <Position X="6.25" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAIAAAAACAAAACAAAAAAAAAAAAAAAAAQAAAgAEAAAg=</HashCode>
+      <FileName>NewBatch\Batch.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="BatchObjects" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.BatchObject" Collapsed="true">
+    <Position X="5.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAFAAAgQAAAAAgAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\BatchObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.SingleValueBatchObject" Collapsed="true">
+    <Position X="5.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAg=</HashCode>
+      <FileName>NewBatch\BatchObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.DateTimeBatchObject" Collapsed="true">
+    <Position X="5.5" Y="9" Width="1.5" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.SingleValueBatchObject" ManuallyRouted="true">
+      <Path>
+        <Point X="6.25" Y="4.191" />
+        <Point X="6.25" Y="4.862" />
+        <Point X="7.381" Y="4.862" />
+        <Point X="7.381" Y="8.7" />
+        <Point X="6.25" Y="8.7" />
+        <Point X="6.25" Y="9" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAAAAAEAAQQAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\BatchObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.TextBatchObject" Collapsed="true">
+    <Position X="5.5" Y="6.5" Width="1.5" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.SingleValueBatchObject" ManuallyRouted="true">
+      <Path>
+        <Point X="6.25" Y="4.191" />
+        <Point X="6.25" Y="4.837" />
+        <Point X="7.364" Y="4.837" />
+        <Point X="7.364" Y="6.125" />
+        <Point X="6.25" Y="6.125" />
+        <Point X="6.25" Y="6.5" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAAAAAEAAAAAQAAAAAAAAAAAAEAAAAAAAA=</HashCode>
+      <FileName>NewBatch\BatchObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.DoubleBatchObject" Collapsed="true">
+    <Position X="5.5" Y="11.5" Width="1.5" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.SingleValueBatchObject" ManuallyRouted="true">
+      <Path>
+        <Point X="6.25" Y="4.191" />
+        <Point X="6.25" Y="4.857" />
+        <Point X="7.382" Y="4.857" />
+        <Point X="7.382" Y="11.2" />
+        <Point X="6.25" Y="11.2" />
+        <Point X="6.25" Y="11.5" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAAAAAEAAAAAQAAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\BatchObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.SopEnumBatchObject" Collapsed="true">
+    <Position X="5.5" Y="10.25" Width="1.5" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.SingleValueBatchObject" ManuallyRouted="true">
+      <Path>
+        <Point X="6.25" Y="4.191" />
+        <Point X="6.25" Y="4.894" />
+        <Point X="7.363" Y="4.894" />
+        <Point X="7.363" Y="9.95" />
+        <Point X="6.25" Y="9.95" />
+        <Point X="6.25" Y="10.25" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAIgAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\BatchObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssetBatchObject" Collapsed="true">
+    <Position X="5.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAABAAAQAEAAAAAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\BatchObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.InstrumentBatchObject" Collapsed="true">
+    <Position X="5.5" Y="7.75" Width="1.5" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.SingleValueBatchObject" ManuallyRouted="true">
+      <Path>
+        <Point X="6.25" Y="4.191" />
+        <Point X="6.25" Y="4.874" />
+        <Point X="7.381" Y="4.874" />
+        <Point X="7.381" Y="7.45" />
+        <Point X="6.25" Y="7.45" />
+        <Point X="6.25" Y="7.75" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAAAAAEAAQAAQAACAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\BatchObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.UserBatchObject" Collapsed="true">
+    <Position X="5.5" Y="12.75" Width="1.5" />
+    <InheritanceLine Type="NCLims.Models.NewBatch.SingleValueBatchObject" ManuallyRouted="true">
+      <Path>
+        <Point X="6.25" Y="4.191" />
+        <Point X="6.25" Y="4.881" />
+        <Point X="7.375" Y="4.881" />
+        <Point X="7.375" Y="12.45" />
+        <Point X="6.25" Y="12.45" />
+        <Point X="6.25" Y="12.75" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAAAACUAAAAAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\BatchObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

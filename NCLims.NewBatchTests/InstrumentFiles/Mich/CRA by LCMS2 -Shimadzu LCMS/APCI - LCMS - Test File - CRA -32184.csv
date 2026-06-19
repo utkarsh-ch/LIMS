@@ -1,0 +1,18 @@
+[Instrument Config Table],,,,,,,,
+32184,MS,NA,O12365850003US,,,,,
+32184,SIL-40C XR,1.07,L22215950140,,,,,
+32184,SCL-40,1.43,L22105850296,,,,,
+32184,LC-40B XR,1.06,L22145950071,,,,,
+32184,LC-40B XR,1.06,L22145950071,,,,,
+32184,CTO-40C,1.01,L22245950480,,,,,
+[Compound Table],,,,,,,,
+Sample Name,Data File Name,Concentration,Name,Weight (G),Volume (L),Dilution,Rep. Number,Analyst
+32184,C:\LabSolutions\Data\Validation\August 2021\20210810\8102021_ICV_001.lcd,981.13,MGK-264 ,0.2,0.02,10,1,AS
+32184,C:\LabSolutions\Data\Validation\August 2021\20210810\8102021_ICV_001.lcd,2737.13,Methyl parathion,0.2,0.02,10,1,AS
+32184,C:\LabSolutions\Data\Validation\August 2021\20210810\8102021_ICV_001.lcd,1,Chlorfenapyr,0.2,0.02,10,1,AS
+32184,C:\LabSolutions\Data\Validation\August 2021\20210810\8102021_ICV_001.lcd,112,Methylparathion-d6,0.2,0.02,10,1,AS
+32184,C:\LabSolutions\Data\Validation\August 2021\20210810\8102021_ICV_001.lcd,0.931,Acequinocyl,0.2,0.02,10,1,AS
+[Header Table],,,,,,,,
+Instrument Name,LC & LCMS,,,,,,,
+Acquisition Date Time,10/15/2021,,,,,,,
+Sample Name,32184,,,,,,,

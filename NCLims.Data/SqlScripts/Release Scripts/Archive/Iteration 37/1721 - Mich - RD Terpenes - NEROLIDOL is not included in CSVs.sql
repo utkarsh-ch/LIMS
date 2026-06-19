@@ -1,0 +1,1 @@
+﻿-- Refresh state file format from XImport database

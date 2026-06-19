@@ -1,0 +1,109 @@
+﻿@using Microsoft.EntityFrameworkCore
+@using NCLims.Business.Identity
+@using Serilog
+@using NCLims.Data.Utilities
+@using NCLims.Data
+@using NCLims.Business
+@using NCLims.App.Shared
+
+@inject IUserDetailService UserDetailService
+@inject NCLimsContextFactory ctxFactory;
+@inject NavigationManager NavigationManager
+@inject IIdentityService _identityService
+@inject HttpClient httpClient;
+
+<AuthorizeView>
+    <Authorized>
+        <div>
+            <TelerikDropDownList Data="@Labs"
+                                 Class="lab-dropdown"
+                                 Rounded="@ThemeConstants.DropDownList.Rounded.Large"
+                                 ValueField="@nameof(LabDisplayVm.LabId)"
+                                 TextField="@nameof(LabDisplayVm.Name)"
+                                 ValueChanged="@((int labId) => LabChangeHandler(labId))"
+                                 Value="@SelectedLab"
+                                 Width="350px" />
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <span class="lab">@_cb.LabName</span>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code
+{
+    private LabDisplayCb _cb;
+    private List<LabDisplayVm> Labs { get; set; } = new();
+    private int SelectedLab { get; set; }
+    private int DefaultLabId { get; set; }
+    [Inject]
+    private AuthenticationStateProvider _stateProvider { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _cb = new LabDisplayCb();
+            GetUserLabs();
+            await _cb.Initialize(
+                UserDetailService);
+            UserDefaultLab();
+            SelectedLab = DefaultLabId;
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "");
+            throw;
+        }
+    }
+
+    protected void GetUserLabs()
+    {
+        using var ctx = ctxFactory.Create;
+        var userId = UserDetailService.User?.Id;
+        var labs = ctx.UserLabs.Include(ul => ul.Lab).Where(ul => ul.AspNetUserId == userId).ToList();
+        Labs = labs.ProjectToLabDisplayVm();
+    }
+
+    protected async Task LabChangeHandler(int labId)
+    {
+        try
+        {
+            var authState = await _stateProvider.GetAuthenticationStateAsync();
+            if (authState != null)
+            {
+                var appUser = await _identityService.GetUser(authState.User);
+
+                NavigationManager.NavigateTo($"/Identity/Account/RefreshSignIn/{labId}/{appUser.Id}", true);
+
+            }
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
+
+    protected void UserDefaultLab()
+    {
+        if (_identityService.LabIdClaim == 0)
+        {
+            using var ctx = ctxFactory.Create;
+            var userId = UserDetailService.User?.Id;
+            var labs = ctx.UserLabs.Include(ul => ul.Lab).Where(ul => ul.AspNetUserId == userId).ToList();
+            var defaultLab = labs.FirstOrDefault(l => l.IsDefault);
+            if (defaultLab != null)
+            {
+                DefaultLabId = defaultLab.LabId;
+            }
+            else if (labs.Count > 0)
+            {
+                DefaultLabId = labs.First().LabId;
+            }
+        }
+        else
+        {
+            DefaultLabId = _identityService.LabIdClaim;
+        }
+    }
+}

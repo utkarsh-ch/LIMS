@@ -1,0 +1,29 @@
+[Header]		
+		
+[File Information]
+
+[Configuration]
+Instrument Name	ICPMS1
+		
+[Sample Information]		
+Acquired	1/31/2022
+Sample Name	77798
+Sample ID
+Injection Volume	1
+		
+[Option Information]		
+Weight (G)	0.5007
+Volume (L)	0.125	
+Dilution	1
+Rep. Number	1
+		
+[Compound Results(ICP)]		
+# of IDs	7
+ID#	Name	Conc.
+1	As	38
+2	Cd	4
+3	Hg	25
+4	Pb	0
+5	Cr	35
+6	Ni	5
+7	Cu	21

@@ -1,0 +1,2 @@
+NCLims.Models.RawDataFileException: Folder 'c:\Northcoast\data\petrifilm' does not exist;
+   at NCLims.DataAcquisitionService.RawDataFilesScanner.ExecuteAsync(CancellationToken cancelToken) in C:\aatfs\NorthCoastLabs\NCLims\NCLims.DataAcquisitionService\RawDataFilesScanner.cs:line 47

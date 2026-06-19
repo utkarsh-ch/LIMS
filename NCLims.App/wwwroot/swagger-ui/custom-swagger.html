@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation</title>
+
+    <!-- Include Swagger UI CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.1.0/swagger-ui.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 250px;
+            background-color: #f4f4f4;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+            .sidebar h2 {
+                font-size: 20px;
+                margin-top: 0;
+            }
+
+            .sidebar a, .submenu a {
+                display: block;
+                padding: 10px;
+                color: #333;
+                text-decoration: none;
+                margin-bottom: 5px;
+                border-radius: 4px;
+                transition: background 0.3s;
+                cursor: pointer;
+                font-size: 18px;
+            }
+
+        .submenu {
+            display: none;
+            padding-left: 20px;
+        }
+
+            .sidebar a.active, .submenu a.active {
+                background-color: #ddd;
+                font-weight: bold;
+            }
+
+            .sidebar a:hover, .submenu a:hover {
+                background-color: #ddd;
+            }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .custom-docs {
+            display: none; /* Hide sections by default */
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+            .custom-docs.active {
+                display: block; /* Show only the active section */
+            }
+
+        /* Styling for Tables in Server Responses */
+        .custom-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+            .custom-content table td {
+                border: 1px solid #ccc;
+                padding: 10px;
+                font-size: 18px;
+            }
+
+                .custom-content table td:first-child {
+                    width: 200px;
+                    font-weight: bold;
+                    background-color: #f4f4f4;
+                }
+
+        /* Code Styling */
+        .custom-content pre, .custom-content code {
+            font-family: Consolas, "Courier New", monospace;
+            background-color: #eafbea;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 18px;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        /* Headers in Custom Docs */
+        .custom-content h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .custom-content strong {
+            color: #007bff;
+        }
+
+        .custom-content a {
+            color: #007bff;
+            text-decoration: underline;
+        }
+
+        .example-response {
+            background-color: #eafbea;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        .swagger-ui .info .title {
+            display: none !important;
+        }
+
+        /* Hide the Swagger JSON URL link */
+        .swagger-ui .info .link {
+            display: none !important;
+        }
+
+        .swagger-ui .info {
+            display: none !important;
+        }
+
+        .swagger-ui .markdown p, .swagger-ui .renderedMarkdown p {
+            margin: 0px !important;
+        }
+
+        .parameters-col_description .renderedMarkdown p {
+            font-size: 16px !important;
+        }
+
+        .models {
+            display: none !important;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>API Documentation</h2>
+        <a href="#authentication" class="tab-link">Authentication</a>
+        <a href="#server-responses" class="tab-link">Server Responses</a>
+        <a href="#version-1" class="menu-link">Version 1</a>
+        <div class="submenu" id="version-1-submenu">
+            <a href="#analytes" class="tab-link">Analytes</a>
+            <a href="#tests" class="tab-link">Tests</a> <!-- Updated href to match the id -->
+            <a href="#fullanalytes" class="tab-link">Full Analytes</a>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <!-- Authentication Section -->
+        <div id="authentication" class="custom-docs custom-content">
+            <h1>Authentication</h1>
+            <p>To use the LIMS API, you need to authenticate each request using two pieces of information: the <strong>API ID</strong> and the <strong>API Key</strong>.</p>
+            <p>Both the <strong>API ID</strong> and the <strong>API Key</strong> must be sent through the <code>Authorization</code> HTTP header using the <strong>Basic Access Authentication</strong> method.</p>
+            <p>In this method:</p>
+            <ul>
+                <li><strong>Username</strong> is equivalent to the <strong>API ID</strong>.</li>
+                <li><strong>Password</strong> is equivalent to the <strong>API Key</strong>.</li>
+            </ul>
+            <p>The <code>Authorization</code> HTTP header is prepared as follows:</p>
+            <ol>
+                <li>Combine the <strong>API ID</strong> and <strong>API Key</strong> into a single string in this format: <code>api_id:api_key</code>.</li>
+                <li>Encode the combined string using Base64 (RFC2045-MIME without the 76-character line limit).</li>
+                <li>The final HTTP header value is composed of the word <code>Basic</code> followed by a space and the encoded string: <code>Basic encoded_api_credentials</code>.</li>
+            </ol>
+            <p><strong>Note:</strong> Most programming frameworks provide built-in mechanisms to generate an <code>Authorization</code> HTTP header using basic access authentication. This explanation serves as a basic reference for understanding the process.</p>
+        </div>
+
+        <!-- Server Responses Section -->
+        <div id="server-responses" class="custom-docs custom-content">
+            <h1>Server Responses</h1>
+            <table>
+                <tr>
+                    <td>200 OK</td>
+                    <td>Server processed the request successfully.</td>
+                </tr>
+                <tr>
+                    <td>400 Bad Request</td>
+                    <td>
+                        An error has occurred while executing your request.
+                    </td>
+                </tr>
+                <tr>
+                    <td>401 Unauthorized</td>
+                    <td>Invalid or no authentication provided.</td>
+                </tr>
+                <tr>
+                    <td>403 Forbidden</td>
+                    <td>The authenticated user does not have access to the requested resource.</td>
+                </tr>
+                <tr>
+                    <td>404 Not Found</td>
+                    <td>The requested resource could not be found (incorrect or invalid URI).</td>
+                </tr>
+                <tr>
+                    <td>413 Content Too Large</td>
+                    <td>The request exceeds the maximum number of objects allowed. See the Object Limiting section for details.</td>
+                </tr>
+                <tr>
+                    <td>429 Too Many Requests</td>
+                    <td>The limit of API calls has been exceeded. Please pace the usage rate of the API more apart.</td>
+                </tr>
+                <tr>
+                    <td>500 Internal Server Error</td>
+                    <td>An error has occurred while executing your request. The error message is typically included in the response.</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Swagger UI Containers -->
+        <div id="analytes" class="custom-docs">
+            <h1>Analytes API</h1>
+            <div id="swagger-ui-analytes"></div>
+        </div>
+        <div id="tests" class="custom-docs">
+            <!-- Updated id to "tests" -->
+            <h1>Tests API</h1>
+            <div id="swagger-ui-tests"></div> <!-- Updated to match the new section id -->
+        </div>
+        <div id="fullanalytes" class="custom-docs">
+            <h1>Full Analytes API</h1>
+            <div id="swagger-ui-fullanalytes"></div>
+        </div>
+    </div>
+
+    <!-- Include Swagger UI JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.1.0/swagger-ui-bundle.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.1.0/swagger-ui-standalone-preset.js"></script>
+    <script>
+        // Initialize Swagger UI with tag filtering
+        function initializeSwaggerUI(domId, includeTagsOnly, customSettings = {}) {
+            SwaggerUIBundle({
+                url: '/swagger/v1/swagger.json',
+                dom_id: domId,
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIStandalonePreset
+                ],
+                layout: "BaseLayout",
+                deepLinking: true,
+                onComplete: function () {
+                    // Get all tag sections
+                    const tagSections = document.querySelectorAll(`${domId} .opblock-tag-section`);
+
+                    // First hide all sections
+                    tagSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+
+                    // Then only show the sections that match our include tags
+                    tagSections.forEach(section => {
+                        const tagElement = section.querySelector('.opblock-tag');
+                        if (tagElement) {
+                            const tagText = tagElement.textContent.trim();
+
+                            // Check if this tag should be included
+                            const shouldInclude = includeTagsOnly.some(tag =>
+                                tagText === tag || tagText.startsWith(tag + " ")
+                            );
+
+                            if (shouldInclude) {
+                                section.style.display = 'block';
+                            }
+                        }
+                    });
+
+                    // Hide schemas section
+                    const schemasElement = document.querySelector(`${domId} .models`);
+                    if (schemasElement) {
+                        schemasElement.style.display = 'none';
+                    }
+
+                    // Add custom handling for Authorize button click
+                    if (customSettings.authPopupText) {
+                        // Find all authorize buttons
+                        const authorizeButtons = document.querySelectorAll(`${domId} .btn.authorize`);
+
+                        // Add click event listener to each button
+                        authorizeButtons.forEach(button => {
+                            button.addEventListener('click', function () {
+                                // Use setTimeout to allow the modal to appear in the DOM
+                                setTimeout(() => {
+                                    // Find the auth text paragraph in the popup
+                                    const authTextElem = document.querySelector('.modal-ux .renderedMarkdown p');
+                                    if (authTextElem && authTextElem.textContent.includes('API ID')) {
+                                        // Replace with custom auth text
+                                        authTextElem.textContent = customSettings.authPopupText;
+                                    }
+                                }, 100);
+                            });
+                        });
+                    }
+                }
+            });
+        }
+
+        // Set up tab switching and Swagger UI loading
+        document.addEventListener("DOMContentLoaded", function () {
+            let analytesInitialized = false;
+            let testsInitialized = false;
+            let fullAnalytesInitialized = false;
+
+            document.querySelectorAll('.tab-link').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.tab-link').forEach(tab => tab.classList.remove('active'));
+                    document.querySelectorAll('.custom-docs').forEach(section => section.classList.remove('active'));
+                    this.classList.add('active');
+                    const targetId = this.getAttribute('href').substring(1);
+                    document.getElementById(targetId).classList.add('active');
+
+                    // Initialize Swagger UI based on the tab
+                    if (targetId === "analytes" && !analytesInitialized) {
+                        initializeSwaggerUI('#swagger-ui-analytes', ['Analytes', 'Bulk Export']);
+                        analytesInitialized = true;
+                    } else if (targetId === "tests" && !testsInitialized) {
+                        initializeSwaggerUI('#swagger-ui-tests', ['Tests']);
+                        testsInitialized = true;
+                    } else if (targetId === "fullanalytes" && !fullAnalytesInitialized) {
+                        // Add custom auth popup text for Full Analytes tab
+                        initializeSwaggerUI('#swagger-ui-fullanalytes', ['Full Bulk Export'], {
+                            authPopupText: 'Enter your username and password'
+                        });
+                        fullAnalytesInitialized = true;
+                    }
+                });
+            });
+
+            // Toggle submenu for Version 1
+            document.querySelector('.menu-link').addEventListener('click', function () {
+                const submenu = document.getElementById('version-1-submenu');
+                submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+            });
+
+            // Show the first tab by default
+            document.getElementById('authentication').classList.add('active');
+            document.querySelector('.sidebar a[href="#authentication"]').classList.add('active');
+        });
+    </script>
+
+</body>
+</html>

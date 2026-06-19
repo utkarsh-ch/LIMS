@@ -1,0 +1,1 @@
+﻿-- Update MI state file format from spreadsheet attached to story.

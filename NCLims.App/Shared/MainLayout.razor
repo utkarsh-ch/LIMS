@@ -1,0 +1,49 @@
+﻿@using Blazored.Toast.Configuration
+@using TelerikIconType = Telerik.Blazor.IconType
+@using ToastIconType = Blazored.Toast.Configuration.IconType
+@inherits LayoutComponentBase
+
+<TelerikRootComponent IconType="TelerikIconType.Svg">
+    <div class="sidebar web-view">
+        <NavMenu2/>
+    </div>
+    <div class="sidebar mobile-view ">
+     @* <NavMenuMobile/> *@
+    </div>    
+
+    <BlazoredToasts Position="ToastPosition.BottomCenter"
+                    Timeout="3"
+                    IconType="ToastIconType.FontAwesome"
+                    SuccessClass="success-toast-override"
+                    SuccessIcon="fa fa-thumbs-up"
+                    RemoveToastsOnNavigation="true"
+                    ShowProgressBar="true"/>
+
+    <div class="main">
+        <div class="top-row px-4 auth hidden">
+            <HostEnvironmentDisplay></HostEnvironmentDisplay>
+            <LabDisplay/>  
+            <LoginDisplay />
+        </div>
+        @* <div class="top-row auth mobile-view">
+            <LabDisplayMobile />
+        </div> *@
+        <CascadingValue Value="@ShowLoader" TValue="Action<bool>">
+            <div class="content">
+                <Loader Visible="@LoaderVisible"/>
+                @Body
+            </div>
+        </CascadingValue>
+    </div>
+</TelerikRootComponent>
+
+@code {
+    // show and hide the shared loading sign from all pages
+    bool LoaderVisible { get; set; }
+
+    public void ShowLoader(bool visible)
+    {
+        LoaderVisible = visible;
+        StateHasChanged();
+    }
+}

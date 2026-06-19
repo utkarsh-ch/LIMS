@@ -1,0 +1,115 @@
+import { useState, useEffect } from 'react';
+import { basicTableService } from '../sections/admin/basicTables/basicTableService';
+import { NavMenuItemRs } from '../sections/admin/basicTables/types';
+
+export interface NavMenuItemVm {
+  id: number;
+  name: string;
+  icon?: string;
+  appUrl?: string;
+  value?: string; // Dynamic badge count
+  navigationUrl: string;
+  arbitratorVisible: boolean;
+  hasChildren: boolean;
+  childItems: NavMenuItemVm[];
+  parentItemId?: number;
+  order: number;
+}
+
+interface UseNavMenuItemsResult {
+  navMenuItems: NavMenuItemVm[];
+  loading: boolean;
+  error: string | null;
+  refetch: () => Promise<void>;
+}
+
+export const useNavMenuItems = (): UseNavMenuItemsResult => {
+  const [navMenuItems, setNavMenuItems] = useState<NavMenuItemVm[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const buildNavigationTree = (items: NavMenuItemRs[]): NavMenuItemVm[] => {
+    // Convert to view model format
+    const viewModels: NavMenuItemVm[] = items.map(item => ({
+      id: item.navMenuItemId,
+      name: item.name || 'Untitled',
+      icon: item.icon || undefined,
+      appUrl: item.url || undefined,
+      value: undefined, // Will be populated by special processing
+      navigationUrl: item.url ? `/${item.url}` : '#',
+      arbitratorVisible: false, // TODO: Implement SOP arbitration logic
+      hasChildren: false, // Will be updated below
+      childItems: [],
+      parentItemId: item.parentNavMenuItemId || undefined,
+      order: item.order || 0
+    }));
+
+    // Build hierarchical structure
+    const itemMap = new Map<number, NavMenuItemVm>();
+    const rootItems: NavMenuItemVm[] = [];
+
+    // Create lookup map
+    viewModels.forEach(item => {
+      itemMap.set(item.id, item);
+    });
+
+    // Build parent-child relationships
+    viewModels.forEach(item => {
+      if (item.parentItemId && itemMap.has(item.parentItemId)) {
+        const parent = itemMap.get(item.parentItemId)!;
+        parent.childItems.push(item);
+        parent.hasChildren = true;
+      } else {
+        rootItems.push(item);
+      }
+    });
+
+    // Sort by order at each level
+    const sortItems = (items: NavMenuItemVm[]): NavMenuItemVm[] => {
+      return items
+        .sort((a, b) => a.order - b.order)
+        .map(item => ({
+          ...item,
+          childItems: sortItems(item.childItems)
+        }));
+    };
+
+    return sortItems(rootItems);
+  };
+
+  const fetchNavMenuItems = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      const response = await basicTableService.fetchNavMenuItems();
+      
+      if (response.success && response.data) {
+        const hierarchicalItems = buildNavigationTree(response.data);
+        setNavMenuItems(hierarchicalItems);
+      } else {
+        setError(response.message || 'Failed to fetch navigation items');
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+      console.error('Error fetching navigation items:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const refetch = async () => {
+    await fetchNavMenuItems();
+  };
+
+  useEffect(() => {
+    fetchNavMenuItems();
+  }, []);
+
+  return {
+    navMenuItems,
+    loading,
+    error,
+    refetch
+  };
+};

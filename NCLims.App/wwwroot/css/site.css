@@ -1,0 +1,964 @@
+@import url('open-iconic/font/css/open-iconic-bootstrap.min.css');
+
+html, body {
+    /* font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; */
+}
+
+:root {
+    --bs-body-font-family: "Inter", "Segoe UI", "GeezaPro", "DejaVu Serif", "sans-serif", "-apple-system", "BlinkMacSystemFont" !important;
+    --hr-divider-color: #3e4146;
+    --nav-primary-font-color: #fff;
+    --nav-secondary-font-color: #9198a5;
+    --primary-font-color: #2c2c35;
+    --secondary-font-color: #555463;
+    --brand-color: #c3d941;
+    --toolbar-item-color: #797c7f;
+    --base-height-multiplier: 9 !important;
+    /*--kendo-component-bg: #161616;*/
+    --kendo-appbar-zindex: 10;
+    --kendo-picker-outline-bg: #ededed;
+    --kendo-picker-outline-border: #cdcbcb;
+    /*    --kendo-button-disabled-text: #ff0000 !important;
+    --kendo-button-disabled-bg: #00ff00 !important;
+    --kendo-button-disabled-border: #000000 !important;*/
+    --kendo-switch-lg-thumb-width: 16px;
+    --kendo-switch-lg-thumb-height: 16px;
+}
+
+.btn-primary.disabled, .btn-primary:disabled {
+    background-color: var(--kendo-button-disabled-bg) !important;
+    border-color: var(--kendo-button-disabled-border) !important;
+    color: var(--kendo-button-disabled-text) !important;
+}
+
+body h1, body h2, body h3, body h4, body h5, body h6, body .h1, body .h2,
+body .h3, body .h4, body .h5, body .h6, body p, body span, li, td, div {
+    font-family: var(--bs-body-font-family);
+}
+
+a, .btn-link {
+    color: #0366d6;
+}
+.k-switch-on .k-switch-thumb {
+    transform: translate(-36%, -50%);
+}
+.k-switch:focus::after, .k-switch.k-focus::after {
+    outline: none !important;
+}
+.nav-color-white-primary { color: var(--nav-primary-font-color) }
+.nav-color-white-secondary { color: var(--nav-secondary-font-color) }
+.color-white-primary { color: var(--primary-font-color) }
+.color-white-secondary { color: var(--secondary-font-color) }
+
+.text-subtitle { font-size: 10px; }
+.text-xsm { font-size: 12px; }
+.text-sm { font-size: 14px; }
+.text-md { font-size: 16px; }
+.text-lg { font-size: 18px; }
+
+.fw-500 { font-weight: 500; }
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+
+.hr-divider {
+    height: 0.5px;
+    background-color: var(--hr-divider-color);
+    width: 100%;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8 !important;
+}
+::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(83, 83, 83, 0.07);
+    background-color: #f1f1f1;
+}
+::-webkit-scrollbar {
+    height: 7px;
+    width: 7px;
+    background-color: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background-color: #c1c1c1;
+}
+
+.menu.open.sidebar + .body-container .main-body {
+    width: calc(100vw - 300px);
+}
+.menu:not(.open.sidebar) + .body-container .main-body {
+    width: 99vw;
+}
+
+.btn-primary {
+    /* color: #fff; */
+    /* background-color: #1b6ec2; */
+    /* border-color: #1861ac; */
+}
+
+app {
+    /* position: relative; */
+    /* display: flex; */
+    /* flex-direction: column; */
+}
+
+.top-row {
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.main {
+    flex: 1;
+}
+
+    .main .top-row {
+        background-color: #f7f7f7;
+        border-bottom: 1px solid #d6d5d5;
+        justify-content: flex-end;
+    }
+
+        .main .top-row > a, .main .top-row .btn-link {
+            white-space: nowrap;
+            margin-left: 1.5rem;
+        }
+
+.main .top-row a:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar {
+    /*background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);*/
+    background: #161616;
+}
+
+    .sidebar .top-row {
+        /* background-color: rgba(0,0,0,0.4); */
+    }
+
+    .sidebar .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .sidebar .oi {
+        width: 2rem;
+        font-size: 1.1rem;
+        vertical-align: text-top;
+        top: -2px;
+    }
+
+    .sidebar .nav-item {
+        font-size: 0.9rem;
+        padding-bottom: 0.5rem;
+    }
+
+        .sidebar .nav-item:first-of-type {
+            padding-top: 1rem;
+        }
+
+        .sidebar .nav-item:last-of-type {
+            padding-bottom: 1rem;
+        }
+
+        .sidebar .nav-item a {
+            color: #d7d7d7;
+            border-radius: 4px;
+            /*height: 3rem;*/
+            display: flex;
+            align-items: center;
+            /*line-height: 3rem;*/
+        }
+
+            .sidebar .nav-item a.active {
+                background-color: rgba(255,255,255,0.25);
+                color: white;
+            }
+
+            .sidebar .nav-item a:hover {
+                background-color: rgba(255,255,255,0.1);
+                color: white;
+            }
+
+.content {
+     padding-top: 1.0rem; 
+     position: relative; 
+}
+
+.pending-changes {
+    color: #ff0000;
+    font-weight:500;
+    font-size:larger;
+}
+
+.navbar-toggler {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid red;
+}
+
+.validation-message {
+    color: red;
+}
+
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+.blazored-modal {
+    z-index: 10012;
+}
+
+.blazored-modal-container {
+    z-index: 10010;
+}
+
+.blazored-modal-overlay {
+    z-index: 10011;
+}   
+
+.blazored-modal-wrapper {
+    z-index: 10012;
+}
+
+.blazored-toast-container {
+    z-index: 10013;
+}
+
+    @media (max-width: 767.98px) {
+        .main .top-row:not(.auth) {
+            display: none;
+        }
+
+        .main .top-row.auth {
+            justify-content: space-between;
+        }
+
+        .main .top-row a, .main .top-row .btn-link {
+            margin-left: 0;
+        }
+    }
+
+    @media (min-width: 768px) {
+        app {
+             flex-direction: row;
+        }
+
+        .sidebarJunk {
+            min-width: 4px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .main .top-row {
+            position: sticky;
+            top: 0;
+        }
+
+        .navbar-toggler {
+            display: none;
+        }
+
+        .sidebar .collapse {
+            /* Never collapse the sidebar for wide screens */
+            display: block;
+        }
+    }
+
+.nclims-loading {
+    pointer-events: none;
+    opacity: 0.4;
+}
+.k-grid .k-table-th, .k-grid td, .k-grid .k-table-td {
+    border-width: 1px;
+}
+
+/*.k-filtercell-operator {*/
+/*    width: 30px;*/
+/*}*/
+.k-filtercell-operator {
+    display: flex;
+}
+
+.k-grid .k-grid-header th,
+.k-grid .k-grid-header th > .k-link {
+     text-align: center; 
+     white-space: normal; 
+}
+
+.k-column-title {
+    white-space: normal;
+}
+
+.k-grid .k-filter-row th .k-filtercell,
+.k-grid .k-filter-row th .k-filtercell .k-filtercell-wrapper {
+    white-space: nowrap;
+}
+
+.ellipsis-left {
+    /* Standard CSS ellipsis */
+    white-space: nowrap;
+    overflow: hidden;
+    /* text-overflow: ellipsis; */
+    /* width: 200px; */
+    /* End of string */
+    direction: rtl !important;
+    /* text-align: left; */
+}
+
+.ellipsis,
+.ellipsis-right {
+    /* Standard CSS ellipsis */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /*width: 200px;*/
+    /* Beginning of string */
+    direction: ltr;
+    text-align: left;
+    z-index: revert;
+}
+
+.k-grid th:hover,
+.k-grid td:hover,
+.ellipsis-left:hover,
+.ellipsis-right:hover,
+.ellipsis:hover
+ {
+     overflow-x: hidden; 
+     overflow-y: hidden; 
+     text-overflow: revert; 
+     white-space: normal; 
+}
+
+.k-grid-content-sticky {
+    border-color: rgb(222, 226, 230) !important;
+}
+
+.k-grid-header-sticky {
+    border-color: inherit !important;
+}
+
+.k-tabstrip-items .k-item.k-active, .k-tabstrip-items .k-item.k-selected {
+    color: #000000;
+    background-color: #e4e7eb;
+    font-weight: bolder
+}
+
+.k-tabstrip-items .k-item.k-default, .k-tabstrip-items .k-item.k-selected {
+    color: #000000;
+    background-color: #f8f9fa;
+    border-color: #e4e7eb;
+    border-width: 1px;
+}
+
+.k-tabstrip > .k-content {
+    background-color: #e4e7eb;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+
+.k-tabstrip-items .k-item.k-active, .k-tabstrip-items .k-item.k-selected {
+    color: #000000;
+    background-color: #e4e7eb;
+    font-weight: bolder
+}
+
+.k-tabstrip-items .k-item.k-default, .k-tabstrip-items .k-item.k-selected {
+    color: #000000;
+    background-color: #f8f9fa;
+    border-color: #e4e7eb;
+    border-width: 1px;
+}
+
+SpriteClass
+.k-tabstrip > .k-content {
+    background-color: #e4e7eb;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+.data-entry-col {
+    width: 210px;
+}
+
+.data-entry-col-combo-box {
+    width: 311px;
+}
+.data-entry-col-large {
+    width: 500px;
+}
+
+.data-entry-col-large > input {
+    width: 100%;
+}
+
+.rush {
+    color: #f54e16;
+    min-height: auto !important;
+    width: calc(1.5em + 0.75rem + 2px);
+}
+
+.rush.show {
+    margin-left: .5rem;
+    width: 1.2rem !important;
+}
+
+.rush.transparent {
+    color: transparent;
+}
+
+.w-15 {
+    width: 15% !important;
+}
+
+.w-25 {
+    width: 25% !important;
+}
+
+.w-30 {
+    width: 30% !important;
+}
+
+.w-33 {
+    width: 33% !important;
+}
+
+.w-35 {
+    width: 35% !important;
+}
+
+.w-36 {
+    width: 36% !important;
+}
+
+.w-40 {
+    width:40% !important;
+}
+
+.fail-status {
+    color: red;
+    font-weight: bold !important;
+}
+
+.form-control,
+.k-maskedtextbox.form-control .k-textbox,
+.k-textbox.form-control {
+    width: 100%;
+}
+
+.form-control {
+    padding: 0;
+}
+
+.k-icon-button, .k-button.k-button-icon {
+    padding: 0.375rem !important;
+}
+
+.k-switch-label-off {
+    text-align: right;
+    right: 8px;
+}
+
+.ml-6 {
+    margin-left: 3.9rem !important;
+}
+.ml-7{
+    margin-left: 4.2rem !important;
+}
+.ml-8 {
+    margin-left: 5.4rem !important;
+}
+.ml-9 {
+    margin-left: 5.7rem !important;
+}
+
+.align-right {
+    text-align: right !important;
+}
+
+.k-numerictextbox > .k-input-inner {
+    text-align: right;
+}
+
+/*  below CSS is generic and it can severely mess up all the grids in 
+    our apps when the number of columns increase. if you want to make 
+    table-layout: auto, then instead of a generic css, please have a 
+    specific CSS that would only apply to your grid
+
+    e.g: 
+    .some-unique-parent-container .k-table {
+        table-layout: auto !important;
+    }
+*/ 
+/*Used stop keep navmenu displayed*/
+/*.k-table {
+    table-layout: auto !important;
+}*/
+
+.rendered-columns-tr th, .rendered-columns-tr td {
+    padding: 2px 4px;
+    font-size: 12px;
+    font-family: 'Fira Code', monospace;
+    border: 1px solid rgb(181, 184, 187);
+}
+
+.rendered-columns-tr .second-table-cell {
+    background: rgb(246 246 246);
+}
+.header-cell-bg {
+    background: gainsboro;
+}
+.table-cell-bg {
+    background: rgb(246 246 246);
+}
+
+.skeleton-bg-primary {
+    background: lightgrey !important;
+}
+
+.pass-cell {
+    background: rgb(235 248 245);
+    color: rgb(0 161 128);
+    font-weight: bold;
+}
+.fail-cell {
+    background: rgb(248 227 227);
+    color: red;
+    font-weight: bold;
+}
+.missing-data-cell {
+    background: #f6eac752;
+    color: #e38530;
+    font-weight: bold;
+}
+.k-pager-numbers .k-selected {
+    z-index: 1;
+    border-radius: 6px;
+}
+
+.m-w-60 { min-width: 60px; }
+.m-w-70 { min-width: 70px; }
+.m-w-80 { min-width: 80px; }
+.m-w-100 { min-width: 100px; }
+.m-w-110 { min-width: 110px; }
+.m-w-120 { min-width: 120px; }
+.m-w-140 { min-width: 140px; }
+.m-w-160 { min-width: 160px; }
+.max-w-60 { max-width: 60px; }
+.max-w-70 { max-width: 70px; }
+.max-w-80 { max-width: 80px; }
+.max-w-100 { max-width: 100px; }
+.max-w-110 { max-width: 110px; }
+.max-w-120 { max-width: 120px; }
+.max-w-140 { max-width: 140px; }
+.max-w-160 { max-width: 160px; }
+
+.k-table-row.k-master-row.k-alt.k-table-alt-row {
+    background-color: #efefef;
+}
+.k-table-thead {
+    background-color: #ededed;
+}
+.k-grid-pager {
+    background-color: #ededed;
+}
+.k-table-td {
+    font-size: 12px;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+}
+.grid-command-btn {
+    padding: 3px 12px 2px 12px;
+}
+    .grid-command-btn .k-button-text {
+        font-weight: 600;
+    }
+
+tr.k-detail-row.k-table-row > td:first-child {
+    display: none;
+}
+.k-table-td.k-detail-cell {
+    padding-left: 0;
+    padding-right: 0;
+}
+.k-grid-header .k-table-th.k-grid-header-sticky,
+.k-master-row .k-grid-content-sticky,
+.k-master-row.k-table-alt-row .k-grid-content-sticky {
+    background-color: unset;
+}
+
+/* ========================================
+   DARK THEME SUPPORT FOR EMBEDDED BLAZOR
+   Applied when ?theme=dark is passed from React
+   ======================================== */
+
+.dark-theme {
+    background-color: #141414 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme body,
+.dark-theme .app,
+.dark-theme .content-only-app,
+.dark-theme .content-container,
+.dark-theme .main-body,
+.dark-theme .page-body {
+    background-color: #141414 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Dark theme CSS variables */
+.dark-theme {
+    --primary-font-color: rgba(255, 255, 255, 0.85);
+    --secondary-font-color: rgba(255, 255, 255, 0.65);
+    --hr-divider-color: #434343;
+    --kendo-picker-outline-bg: #1f1f1f;
+    --kendo-picker-outline-border: #434343;
+}
+
+/* Telerik/Kendo Grid dark theme */
+.dark-theme .k-grid {
+    background-color: #1f1f1f !important;
+    border-color: #303030 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-grid-header,
+.dark-theme .k-grid .k-grid-header {
+    background-color: #262626 !important;
+    border-color: #303030 !important;
+}
+
+.dark-theme .k-grid-header th,
+.dark-theme .k-grid .k-table-th,
+.dark-theme .k-table-thead {
+    background-color: #262626 !important;
+    border-color: #303030 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-grid td,
+.dark-theme .k-grid .k-table-td,
+.dark-theme .k-table-row {
+    background-color: #1f1f1f !important;
+    border-color: #303030 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-grid tr:hover td,
+.dark-theme .k-grid tr.k-hover td,
+.dark-theme .k-table-row:hover,
+.dark-theme .k-table-row.k-hover {
+    background-color: #262626 !important;
+}
+
+.dark-theme .k-table-row.k-master-row.k-alt.k-table-alt-row,
+.dark-theme .k-grid .k-alt {
+    background-color: #1a1a1a !important;
+}
+
+.dark-theme .k-grid tr.k-selected td,
+.dark-theme .k-grid tr.k-selected:hover td,
+.dark-theme .k-table-row.k-selected {
+    background-color: #177ddc !important;
+    color: #fff !important;
+}
+
+.dark-theme .k-grid .k-pager-wrap,
+.dark-theme .k-grid-pager {
+    background-color: #1f1f1f !important;
+    border-color: #303030 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-pager-numbers .k-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-pager-numbers .k-selected {
+    background-color: #177ddc !important;
+    color: #fff !important;
+}
+
+/* Telerik buttons dark theme */
+.dark-theme .k-button {
+    background-color: #303030 !important;
+    border-color: #434343 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-button:hover {
+    background-color: #434343 !important;
+    border-color: #535353 !important;
+}
+
+.dark-theme .k-button-primary,
+.dark-theme .k-button.k-primary,
+.dark-theme .btn-primary {
+    background-color: #177ddc !important;
+    border-color: #177ddc !important;
+    color: #fff !important;
+}
+
+.dark-theme .k-button-primary:hover,
+.dark-theme .k-button.k-primary:hover,
+.dark-theme .btn-primary:hover {
+    background-color: #1890ff !important;
+    border-color: #1890ff !important;
+}
+
+/* Telerik inputs dark theme */
+.dark-theme .k-input,
+.dark-theme .k-textbox,
+.dark-theme .k-dropdown,
+.dark-theme .k-combobox,
+.dark-theme .k-datepicker,
+.dark-theme .k-numerictextbox,
+.dark-theme .k-maskedtextbox,
+.dark-theme .form-control,
+.dark-theme input,
+.dark-theme select,
+.dark-theme textarea {
+    background-color: #1f1f1f !important;
+    border-color: #434343 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-input:focus,
+.dark-theme .k-textbox:focus,
+.dark-theme input:focus,
+.dark-theme select:focus,
+.dark-theme textarea:focus {
+    border-color: #177ddc !important;
+    box-shadow: 0 0 0 2px rgba(23, 125, 220, 0.2) !important;
+}
+
+.dark-theme .k-input-inner {
+    background-color: #1f1f1f !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Dropdown/popup dark theme */
+.dark-theme .k-popup,
+.dark-theme .k-list-container,
+.dark-theme .k-animation-container {
+    background-color: #1f1f1f !important;
+    border-color: #434343 !important;
+}
+
+.dark-theme .k-list-item,
+.dark-theme .k-list-optionlabel {
+    background-color: #1f1f1f !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-list-item:hover,
+.dark-theme .k-list-item.k-hover {
+    background-color: #262626 !important;
+}
+
+.dark-theme .k-list-item.k-selected {
+    background-color: #177ddc !important;
+    color: #fff !important;
+}
+
+/* Tabs dark theme */
+.dark-theme .k-tabstrip-items .k-item,
+.dark-theme .k-tabstrip-items .k-item.k-default {
+    background-color: #262626 !important;
+    border-color: #434343 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-tabstrip-items .k-item.k-active,
+.dark-theme .k-tabstrip-items .k-item.k-selected {
+    background-color: #1f1f1f !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .k-tabstrip > .k-content {
+    background-color: #1f1f1f !important;
+    border-color: #434343 !important;
+}
+
+/* Card/Panel dark theme */
+.dark-theme .k-card,
+.dark-theme .card,
+.dark-theme .panel {
+    background-color: #1f1f1f !important;
+    border-color: #303030 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .card-header,
+.dark-theme .panel-heading {
+    background-color: #262626 !important;
+    border-color: #303030 !important;
+}
+
+/* Text colors dark theme */
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme h4,
+.dark-theme h5,
+.dark-theme h6,
+.dark-theme .h1,
+.dark-theme .h2,
+.dark-theme .h3,
+.dark-theme .h4,
+.dark-theme .h5,
+.dark-theme .h6 {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme p,
+.dark-theme span,
+.dark-theme div,
+.dark-theme li,
+.dark-theme td,
+.dark-theme label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.dark-theme a {
+    color: #177ddc !important;
+}
+
+.dark-theme a:hover {
+    color: #1890ff !important;
+}
+
+/* Table borders dark theme */
+.dark-theme table {
+    border-color: #303030 !important;
+}
+
+.dark-theme th,
+.dark-theme td {
+    border-color: #303030 !important;
+}
+
+.dark-theme .table-bordered {
+    border-color: #303030 !important;
+}
+
+.dark-theme .table-bordered th,
+.dark-theme .table-bordered td {
+    border-color: #303030 !important;
+}
+
+/* HR/Divider dark theme */
+.dark-theme hr,
+.dark-theme .hr-divider {
+    border-color: #434343 !important;
+    background-color: #434343 !important;
+}
+
+/* Scrollbar dark theme */
+.dark-theme ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background-color: #1f1f1f;
+}
+
+.dark-theme ::-webkit-scrollbar-track {
+    background: #1f1f1f;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb {
+    background: #434343;
+    border-radius: 4px;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb:hover {
+    background: #535353 !important;
+}
+
+/* Toast notifications dark theme */
+.dark-theme .blazored-toast {
+    background-color: #1f1f1f !important;
+    border-color: #303030 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Modal dark theme */
+.dark-theme .blazored-modal,
+.dark-theme .k-window {
+    background-color: #1f1f1f !important;
+    border-color: #303030 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .blazored-modal-header,
+.dark-theme .k-window-titlebar {
+    background-color: #262626 !important;
+    border-color: #303030 !important;
+}
+
+/* Filter row dark theme */
+.dark-theme .k-filter-row th {
+    background-color: #262626 !important;
+}
+
+.dark-theme .k-filtercell .k-input {
+    background-color: #1f1f1f !important;
+}
+
+/* Status cells - keep semantic colors but adjust for dark theme */
+.dark-theme .pass-cell {
+    background: rgba(82, 196, 26, 0.15) !important;
+    color: #95de64 !important;
+}
+
+.dark-theme .fail-cell {
+    background: rgba(255, 77, 79, 0.15) !important;
+    color: #ff7875 !important;
+}
+
+.dark-theme .missing-data-cell {
+    background: rgba(250, 173, 20, 0.15) !important;
+    color: #ffc53d !important;
+}
+
+/* Skeleton loading dark theme */
+.dark-theme .skeleton-bg-primary {
+    background: #303030 !important;
+}
+
+/* Grid sticky columns dark theme */
+.dark-theme .k-grid-header .k-table-th.k-grid-header-sticky,
+.dark-theme .k-master-row .k-grid-content-sticky,
+.dark-theme .k-master-row.k-table-alt-row .k-grid-content-sticky {
+    background-color: #1f1f1f !important;
+}
+
+/* Detail row dark theme */
+.dark-theme .k-detail-row,
+.dark-theme .k-detail-cell {
+    background-color: #1a1a1a !important;
+}

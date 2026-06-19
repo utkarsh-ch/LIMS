@@ -1,0 +1,63 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup Label="Globals">
+    <SccProjectName></SccProjectName>
+    <SccProvider></SccProvider>
+    <SccAuxPath></SccAuxPath>
+    <SccLocalPath></SccLocalPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <!-- This prevents VS from trying to compile this as a C# project -->
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- Custom properties for React build -->
+    <ReactAppFolder>$(MSBuildProjectDirectory)</ReactAppFolder>
+    <ReactBuildOutput>$(ReactAppFolder)\dist</ReactBuildOutput>
+  </PropertyGroup>
+
+  <!-- Include all React source files for VS solution explorer -->
+  <ItemGroup>
+    <Content Include="src\**\*" />
+    <Content Include="public\**\*" />
+    <Content Include="index.html" />
+    <Content Include="package.json" />
+    <Content Include="package-lock.json" />
+    <Content Include="tsconfig.json" />
+    <Content Include="tsconfig.app.json" />
+    <Content Include="tsconfig.node.json" />
+    <Content Include="eslint.config.js" />
+    <Content Include="postcss.config.js" />
+    <Content Include="tailwind.config.js" />
+    <Content Include="vite.config.ts" />
+    <Content Include="README.md" />
+    <Content Include="CLAUDE.md" />
+  </ItemGroup>
+
+  <!-- Custom build targets -->
+  <Target Name="EnsureNodeModules" BeforeTargets="Build">
+    <Message Text="Installing npm dependencies for Customer Portal React app..." Importance="high" />
+    <Exec Command="npm ci" WorkingDirectory="$(ReactAppFolder)" Condition="!Exists('$(ReactAppFolder)\node_modules')" />
+  </Target>
+
+  <Target Name="BuildReactApp" AfterTargets="Build">
+    <Message Text="Building Customer Portal React application..." Importance="high" />
+    <Exec Command="npm run build" WorkingDirectory="$(ReactAppFolder)" />
+    <Message Text="Customer Portal React build completed. Output in: $(ReactBuildOutput)" Importance="high" />
+  </Target>
+
+  <Target Name="CleanReactApp" BeforeTargets="Clean">
+    <Message Text="Cleaning Customer Portal React build output..." Importance="high" />
+    <RemoveDir Directories="$(ReactBuildOutput)" Condition="Exists('$(ReactBuildOutput)')" />
+    <!-- Optionally clean node_modules on deep clean -->
+    <RemoveDir Directories="$(ReactAppFolder)\node_modules" Condition="'$(CleanNodeModules)' == 'true'" />
+  </Target>
+
+  <!-- Development target for VS debugging -->
+  <Target Name="StartReactDev" Condition="'$(Configuration)' == 'Debug'">
+    <Message Text="Starting Customer Portal React development server..." Importance="high" />
+    <Message Text="Run 'npm run dev' in $(ReactAppFolder) to start development server" Importance="high" />
+  </Target>
+
+</Project>

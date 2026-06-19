@@ -1,0 +1,70 @@
+@using NCLims.App.Shared
+@using System.Threading.Tasks
+@using Microsoft.AspNetCore.Http
+@using Microsoft.Extensions.Primitives
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+
+<CascadingAuthenticationState>
+    <CascadingBlazoredModal>
+        <Router AppAssembly="@typeof(Program).Assembly">
+            <Found Context="routeData">
+                <RouteView RouteData="@routeData" DefaultLayout="@GetLayoutType()" />
+            </Found>
+            <NotFound>
+                <LayoutView Layout="@GetLayoutType()">
+                    <p>Sorry, there's nothing at this address.</p>
+                </LayoutView>
+            </NotFound>
+        </Router>
+    </CascadingBlazoredModal>
+</CascadingAuthenticationState>
+
+@code {
+    private Type GetLayoutType()
+    {
+        var uri = NavigationManager.Uri;
+
+        // Check if accessed through React navigation (content-only rendering)
+        // Handle embedded parameter anywhere in the query string
+        if (uri.Contains("/_BlazorContent") ||
+            uri.Contains("?source=react") ||
+            uri.Contains("?embedded=true") ||
+            uri.Contains("&embedded=true") ||
+            uri.Contains("embedded=true"))
+        {
+            return typeof(ContentOnlyLayout);
+        }
+
+        // Check for React navigation header
+        var requestedWith = Request?.Headers["X-Requested-With"];
+        if (requestedWith.HasValue && requestedWith.Value.ToString() == "React-Navigation")
+        {
+            return typeof(ContentOnlyLayout);
+        }
+
+        // Default to full layout
+        return typeof(MainLayoutNCLims3);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var uri = NavigationManager.Uri;
+            await JSRuntime.InvokeVoidAsync("console.log", $"App.razor OnAfterRenderAsync - URI: {uri}");
+            
+            // Handle embedded view scenarios - do not interfere with authentication flow
+            if (uri.Contains("?embedded=true") || uri.Contains("&embedded=true"))
+            {
+                await JSRuntime.InvokeVoidAsync("console.log", "Embedded view detected - preserving authentication flow");
+                // Do not redirect in embedded mode - let the authentication flow complete naturally
+                return;
+            }
+        }
+        await base.OnAfterRenderAsync(firstRender);
+    }
+    
+    [Inject] private IHttpContextAccessor HttpContextAccessor { get; set; }
+    private HttpRequest? Request => HttpContextAccessor?.HttpContext?.Request;
+}

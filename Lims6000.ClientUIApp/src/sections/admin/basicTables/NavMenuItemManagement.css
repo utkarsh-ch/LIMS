@@ -1,0 +1,777 @@
+/* Highlighted row styles for navigation menu item reordering */
+.highlighted-row {
+  background-color: #fffbe6 !important;
+  border: 2px solid #fadb14 !important;
+  transition: all 0.3s ease;
+  animation: highlight-pulse 0.6s ease-in-out;
+}
+
+.highlighted-row:hover {
+  background-color: #fff7e6 !important;
+}
+
+/* Dark mode support */
+.dark-theme .highlighted-row {
+  background-color: #2a2a0a !important;
+  border: 2px solid #d4b106 !important;
+}
+
+.dark-theme .highlighted-row:hover {
+  background-color: #3d3d0f !important;
+}
+
+/* Animation for highlighting */
+@keyframes highlight-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(250, 219, 20, 0.7);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 10px rgba(250, 219, 20, 0.3);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(250, 219, 20, 0);
+  }
+}
+
+/* Focus styles for reorder buttons */
+.ant-btn:focus {
+  outline: 2px solid #1890ff;
+  outline-offset: 2px;
+}
+
+/* Additional spacing for reorder buttons - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-tbody > tr > td:first-child {
+  padding: 8px 4px;
+}
+
+/* Modified row styles to indicate changes */
+.modified-row {
+  background-color: #fff7e6 !important;
+  border-left: 4px solid #faad14 !important;
+  position: relative;
+}
+
+.modified-row:hover {
+  background-color: #fff1b8 !important;
+}
+
+/* Dark mode support for modified rows */
+.dark-theme .modified-row {
+  background-color: #2b2611 !important;
+  border-left-color: #d4b106 !important;
+}
+
+.dark-theme .modified-row:hover {
+  background-color: #3d3417 !important;
+}
+
+/* Pending changes indicator in the Action column */
+.pending-changes-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background-color: #faad14;
+  border-radius: 50%;
+  margin-left: 8px;
+  cursor: help;
+  flex-shrink: 0;
+}
+
+.dark-theme .pending-changes-indicator {
+  background-color: #d4b106;
+}
+
+.pending-changes-indicator::before {
+  content: '!';
+  color: white;
+  font-weight: bold;
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* Hide edit-only fields in display mode */
+.edit-only-field {
+  display: none !important;
+}
+
+/* Show edit-only fields when row is in edit mode */
+.ant-table-tbody > tr.editing-row .edit-only-field {
+  display: table-cell !important;
+}
+
+/* Style for second row of fields during editing */
+.edit-only-row {
+  background-color: #f9f9f9 !important;
+  border-top: 1px dashed #d9d9d9 !important;
+}
+
+.dark-theme .edit-only-row {
+  background-color: #1a1a1a !important;
+  border-top-color: #434343 !important;
+}
+
+/* Compact spacing for edit-only fields */
+.edit-only-field .ant-form-item {
+  margin-bottom: 8px !important;
+}
+
+/* Second row field labels */
+.edit-only-field .ant-form-item-label {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #666 !important;
+}
+
+.dark-theme .edit-only-field .ant-form-item-label {
+  color: #ccc !important;
+}
+
+/* Edit row background styling with enhanced left, right, and top borders - maximum specificity */
+.ant-table.ant-table-bordered .ant-table-tbody > tr.editing-row,
+.ant-table .ant-table-tbody > tr.editing-row,
+tr.editing-row {
+  background-color: #f0f9ff !important; /* Light blue background for editing */
+  border-left: 4px solid #3b82f6 !important; /* Enhanced left border - made thicker */
+  border-right: 4px solid #3b82f6 !important; /* Enhanced right border - made thicker */
+  border-top: 4px solid #3b82f6 !important; /* Enhanced top border - made thicker */
+  position: relative !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2) !important; /* Add subtle shadow */
+  
+  /* Stable height to prevent layout shifts when switching to edit mode */
+  min-height: 56px !important; /* Standard row height + padding for edit fields */
+  transition: background-color 0.2s ease, border-color 0.2s ease !important; /* Smooth transitions */
+}
+
+.ant-table.ant-table-bordered .ant-table-tbody > tr.editing-row > td,
+.ant-table .ant-table-tbody > tr.editing-row > td,
+tr.editing-row > td {
+  border-top: none !important; /* Remove default top border to avoid conflicts */
+  border-left: none !important; /* Remove default left border */
+  border-right: none !important; /* Remove default right border */
+  background-color: #f0f9ff !important; /* Ensure cell background matches */
+}
+
+.ant-table.ant-table-bordered .ant-table-tbody > tr.editing-row:hover,
+.ant-table .ant-table-tbody > tr.editing-row:hover,
+tr.editing-row:hover {
+  background-color: #e0f2fe !important; /* Slightly darker on hover */
+  border-left-color: #2563eb !important; /* Darker left border on hover */
+  border-right-color: #2563eb !important; /* Darker right border on hover */
+  border-top-color: #2563eb !important; /* Darker top border on hover */
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important; /* Enhanced shadow on hover */
+}
+
+.dark-theme .ant-table.ant-table-bordered .ant-table-tbody > tr.editing-row,
+.dark-theme .ant-table .ant-table-tbody > tr.editing-row,
+.dark-theme tr.editing-row {
+  background-color: #0f172a !important; /* Dark blue background for dark mode */
+  border-left: 4px solid #1d4ed8 !important; /* Enhanced left border for dark mode */
+  border-right: 4px solid #1d4ed8 !important; /* Enhanced right border for dark mode */
+  border-top: 4px solid #1d4ed8 !important; /* Enhanced top border for dark mode */
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.3) !important; /* Shadow for dark mode */
+}
+
+.dark-theme .ant-table.ant-table-bordered .ant-table-tbody > tr.editing-row:hover,
+.dark-theme .ant-table .ant-table-tbody > tr.editing-row:hover,
+.dark-theme tr.editing-row:hover {
+  background-color: #1e293b !important; /* Slightly lighter on hover in dark mode */
+  border-left-color: #2563eb !important; /* Brighter left border on hover */
+  border-right-color: #2563eb !important; /* Brighter right border on hover */
+  border-top-color: #2563eb !important; /* Brighter top border on hover */
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.4) !important; /* Enhanced shadow on hover */
+}
+
+/* Inline edit row styles - matching main edit row with enhanced borders - maximum specificity */
+.ant-table.ant-table-bordered .ant-table-tbody > tr.edit-inline-row,
+.ant-table .ant-table-tbody > tr.edit-inline-row,
+tr.edit-inline-row {
+  background-color: #f0f9ff !important; /* Same as main edit row */
+  border-left: 4px solid #3b82f6 !important; /* Matching left border - made thicker */
+  border-right: 4px solid #3b82f6 !important; /* Matching right border - made thicker */
+  border-bottom: 4px solid #3b82f6 !important; /* Bottom border to complete edit area - made thicker */
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2) !important; /* Matching shadow */
+  
+  /* Stable height to prevent layout shifts when second row appears */
+  min-height: 42px !important; /* Minimum height for edit-only fields */
+  max-height: 42px !important; /* Maximum height to prevent expansion */
+  height: 42px !important; /* Fixed height for consistency */
+  transition: opacity 0.3s ease !important; /* Smooth transition when appearing/disappearing */
+}
+
+.ant-table.ant-table-bordered .ant-table-tbody > tr.edit-inline-row > td,
+.ant-table .ant-table-tbody > tr.edit-inline-row > td,
+tr.edit-inline-row > td {
+  border: none !important;
+  background-color: #f0f9ff !important; /* Same as main edit row */
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+.dark-theme .ant-table.ant-table-bordered .ant-table-tbody > tr.edit-inline-row,
+.dark-theme .ant-table .ant-table-tbody > tr.edit-inline-row,
+.dark-theme tr.edit-inline-row {
+  background-color: #0f172a !important; /* Same as main edit row in dark mode */
+  border-left: 4px solid #1d4ed8 !important; /* Matching left border for dark mode */
+  border-right: 4px solid #1d4ed8 !important; /* Matching right border for dark mode */
+  border-bottom: 4px solid #1d4ed8 !important; /* Bottom border to complete edit area */
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.3) !important; /* Matching shadow for dark mode */
+}
+
+.dark-theme .ant-table.ant-table-bordered .ant-table-tbody > tr.edit-inline-row > td,
+.dark-theme .ant-table .ant-table-tbody > tr.edit-inline-row > td,
+.dark-theme tr.edit-inline-row > td {
+  background-color: #0f172a !important; /* Same as main edit row in dark mode */
+}
+
+/* Ensure the additional fields area has proper styling with vertical label/field layout */
+.edit-inline-row .ant-form-item {
+  margin-bottom: 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.edit-inline-row .ant-form-item-label {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #666 !important;
+  padding-bottom: 4px !important;
+  text-align: left !important;
+  width: 100% !important;
+  margin-bottom: 2px !important;
+}
+
+.edit-inline-row .ant-form-item-label > label {
+  height: auto !important;
+  line-height: 1.2 !important;
+}
+
+.edit-inline-row .ant-form-item-label > label::after {
+  content: '' !important; /* Remove the trailing colon */
+}
+
+.edit-inline-row .ant-form-item-control {
+  width: 100% !important;
+  flex: none !important;
+}
+
+.edit-inline-row .ant-form-item-control-input {
+  width: 100% !important;
+}
+
+.dark-theme .edit-inline-row .ant-form-item-label {
+  color: #ccc !important;
+}
+
+/* Enhanced focus detection for edit elements */
+[data-editing="true"] {
+  /* Ensure elements marked with data-editing are properly identified */
+  position: relative;
+}
+
+/* Ensure form items within edit context are properly identified */
+.editing-row .ant-form-item,
+.edit-inline-row .ant-form-item,
+[data-editing="true"] .ant-form-item {
+  position: relative;
+}
+
+/* Ensure input elements within edit context maintain focus properly */
+.editing-row input,
+.editing-row textarea,
+.editing-row .ant-select,
+.editing-row .ant-input-number,
+.editing-row .ant-picker,
+.edit-inline-row input,
+.edit-inline-row textarea,
+[data-editing="true"] input,
+[data-editing="true"] textarea {
+  /* Enhanced focus styles to help with tab navigation */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editing-row input:focus,
+.editing-row textarea:focus,
+.editing-row .ant-select:focus,
+.editing-row .ant-input-number:focus,
+.editing-row .ant-picker:focus,
+.edit-inline-row input:focus,
+.edit-inline-row textarea:focus,
+[data-editing="true"] input:focus,
+[data-editing="true"] textarea:focus {
+  border-color: #1890ff !important;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2) !important;
+  outline: none !important;
+}
+
+/* Drag and Drop Styles */
+.dragging {
+  opacity: 0.8 !important;
+  transform: rotate(0.5deg) !important; /* Much less tilt for better visibility */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+  background-color: #f0f9ff !important;
+  border: 2px solid #1890ff !important;
+  z-index: 1000 !important;
+  cursor: grabbing !important;
+}
+
+.drag-handle {
+  cursor: grab !important;
+  color: #8c8c8c;
+  font-size: 14px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.drag-handle:hover {
+  color: #1890ff !important;
+  cursor: grab !important;
+  background-color: rgba(24, 144, 255, 0.1);
+}
+
+.drag-handle:active {
+  cursor: grabbing !important;
+  color: #096dd9 !important;
+}
+
+/* Drag overlay styling */
+.drag-overlay {
+  opacity: 0.7 !important;
+  transform: none !important; /* Remove rotation for cleaner look */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  background-color: rgba(255, 255, 255, 0.9) !important; /* Semi-transparent to show grid through */
+  border: 2px solid #1890ff !important;
+  border-radius: 6px !important;
+  z-index: 2000 !important;
+  cursor: grabbing !important;
+}
+
+/* Drop indicator - enhanced for better visibility */
+.drop-indicator {
+  position: relative;
+}
+
+.drop-indicator::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #1890ff, #40a9ff);
+  border-radius: 3px;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.4);
+}
+
+.drop-indicator.drop-target::before {
+  opacity: 1;
+}
+
+/* Simple drag-over styling - background color change only - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-tbody > tr.drag-over {
+  background-color: rgba(24, 144, 255, 0.2) !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.nav-menu-management-container .ant-table-tbody > tr.drag-over > td {
+  background-color: rgba(24, 144, 255, 0.2) !important;
+}
+
+.dark-theme .nav-menu-management-container .ant-table-tbody > tr.drag-over {
+  background-color: rgba(23, 125, 220, 0.3) !important;
+}
+
+.dark-theme .nav-menu-management-container .ant-table-tbody > tr.drag-over > td {
+  background-color: rgba(23, 125, 220, 0.3) !important;
+}
+
+/* Dark mode drag and drop styles */
+.dark-theme .dragging {
+  background-color: #111b26 !important;
+  border-color: #177ddc !important;
+}
+
+.dark-theme .drag-handle {
+  color: #8c8c8c;
+}
+
+.dark-theme .drag-handle:hover {
+  color: #177ddc !important;
+}
+
+.dark-theme .drag-handle:active {
+  color: #1668dc !important;
+}
+
+.dark-theme .drag-overlay {
+  background-color: rgba(20, 20, 20, 0.9) !important; /* Semi-transparent for dark mode */
+  border-color: #177ddc !important;
+}
+
+.dark-theme .drop-indicator::before {
+  background: linear-gradient(90deg, #177ddc, #1668dc);
+}
+
+/* Simple global styles when drag is in progress - minimal impact */
+body[data-dragging="true"] .ant-table-tbody > tr:not(.dragging) {
+  opacity: 0.6 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+/* Enhanced move button styling when drag is available */
+.move-buttons-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+
+.move-buttons-container .drag-handle {
+  margin-bottom: 4px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  background: #fafafa;
+}
+
+.dark-theme .move-buttons-container .drag-handle {
+  border-color: #434343;
+  background: #262626;
+}
+
+.move-buttons-container .drag-handle:hover {
+  border-color: #1890ff;
+  background: #e6f7ff;
+}
+
+.dark-theme .move-buttons-container .drag-handle:hover {
+  border-color: #177ddc;
+  background: #111b26;
+}
+
+/* Main container - ONLY scrollable element for this component */
+.nav-menu-management-container {
+  position: relative;
+  height: calc(100vh - 350px);
+  min-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Remove all nested scrolls - let main container handle scrolling */
+.nav-menu-management-container .ant-table-wrapper,
+.nav-menu-management-container .ant-spin-nested-loading,
+.nav-menu-management-container .ant-spin-container,
+.nav-menu-management-container .ant-table,
+.nav-menu-management-container .ant-table-container,
+.nav-menu-management-container .ant-table-content,
+.nav-menu-management-container .ant-table-body {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+/* Ensure expanded row content is visible without its own scroll */
+.nav-menu-management-container .ant-table-expanded-row,
+.nav-menu-management-container .ant-table-expanded-row .ant-table-wrapper,
+.nav-menu-management-container .ant-table-expanded-row .ant-table-container,
+.nav-menu-management-container .ant-table-expanded-row .ant-table,
+.nav-menu-management-container .ant-table-expanded-row .ant-table-content,
+.nav-menu-management-container .ant-table-expanded-row .ant-table-tbody {
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* Specific styling for the expanded row container - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-expanded-row > td {
+  padding: 16px !important;
+  overflow: visible !important;
+}
+
+.nav-menu-management-container .ant-table-expanded-row .ant-table-wrapper {
+  margin: 0 !important;
+}
+
+
+/* Override Ant Design's default expand icon column width */
+/* Scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-wrapper .ant-table-expand-icon-col {
+  width: 15px !important;
+}
+
+/* Force colgroup col to respect our width - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table colgroup col:first-child {
+  width: 15px !important;
+}
+
+.nav-menu-management-container .ant-table colgroup col:nth-child(2) {
+  width: 33px !important;
+}
+
+/* Force header cells to respect column widths - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table.ant-table-small .ant-table-thead > tr > th:first-child,
+.nav-menu-management-container .ant-table .ant-table-thead > tr > th:first-child {
+  width: 15px !important;
+  min-width: 15px !important;
+  max-width: 15px !important;
+  padding: 8px 4px !important;
+}
+
+.nav-menu-management-container .ant-table.ant-table-small .ant-table-thead > tr > th:nth-child(2),
+.nav-menu-management-container .ant-table .ant-table-thead > tr > th:nth-child(2) {
+  width: 33px !important;
+  min-width: 33px !important;
+  max-width: 33px !important;
+  padding: 8px 4px !important;
+}
+
+/* Also force tbody cells to match - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table.ant-table-small .ant-table-tbody > tr > td:first-child,
+.nav-menu-management-container .ant-table .ant-table-tbody > tr > td:first-child {
+  width: 15px !important;
+  min-width: 15px !important;
+  max-width: 15px !important;
+  padding: 8px 4px !important;
+}
+
+.nav-menu-management-container .ant-table.ant-table-small .ant-table-tbody > tr > td:nth-child(2),
+.nav-menu-management-container .ant-table .ant-table-tbody > tr > td:nth-child(2) {
+  width: 33px !important;
+  min-width: 33px !important;
+  max-width: 33px !important;
+  padding: 8px 4px !important;
+}
+
+/* Force table to use fixed layout and prevent text wrapping - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-container table {
+  table-layout: fixed !important;
+}
+
+/* Prevent header text from wrapping and force exact width - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-thead > tr > th:nth-child(2) {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  padding: 4px 2px !important;
+}
+
+/* Hide any icons in the Reorder column header - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-thead > tr > th:nth-child(2) .anticon {
+  display: none !important;
+}
+
+.nav-menu-management-container .ant-table-thead > tr > th:nth-child(2) .ant-table-column-sorters {
+  display: none !important;
+}
+
+/* Clean up the header text and remove unnecessary elements - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-thead > tr > th:nth-child(2) .ant-table-column-title {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+/* Force the entire table container to respect fixed widths - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-wrapper .ant-table {
+  table-layout: fixed !important;
+}
+
+.nav-menu-management-container .ant-table-wrapper .ant-table-container {
+  table-layout: fixed !important;
+}
+
+
+/* Ultra-specific selector for NavMenuItemManagement component */
+div[class*="nav-menu"] .ant-table colgroup col:first-child,
+.nav-menu-item-management .ant-table colgroup col:first-child {
+  width: 15px !important;
+}
+
+div[class*="nav-menu"] .ant-table colgroup col:nth-child(2),
+.nav-menu-item-management .ant-table colgroup col:nth-child(2) {
+  width: 33px !important;
+}
+
+/* Force styles with timestamp to bypass cache - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-thead > tr > th:first-child /* 2024-force */ {
+  width: 15px !important;
+  max-width: 15px !important;
+  min-width: 15px !important;
+}
+
+.nav-menu-management-container .ant-table-thead > tr > th:nth-child(2) /* 2024-force */ {
+  width: 33px !important;
+  max-width: 33px !important;
+  min-width: 33px !important;
+}
+
+/* Force colgroup columns with maximum specificity - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table colgroup col:first-child {
+  width: 15px !important;
+}
+
+.nav-menu-management-container .ant-table colgroup col:nth-child(2) {
+  width: 33px !important;
+}
+
+/* Force all cells to box-sizing border-box - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table th,
+.nav-menu-management-container .ant-table td {
+  box-sizing: border-box !important;
+}
+
+/* Override any flex or width auto behaviors - scoped to NavMenuItemManagement */
+.nav-menu-management-container .ant-table-thead > tr > th:first-child,
+.nav-menu-management-container .ant-table-tbody > tr > td:first-child {
+  width: 15px !important;
+  max-width: 15px !important;
+  min-width: 15px !important;
+  flex: none !important;
+}
+
+.nav-menu-management-container .ant-table-thead > tr > th:nth-child(2),
+.nav-menu-management-container .ant-table-tbody > tr > td:nth-child(2) {
+  width: 33px !important;
+  max-width: 33px !important;
+  min-width: 33px !important;
+  flex: none !important;
+}
+
+/* Expanded row styles - visual delineation for better user focus */
+/* Style the main expanded row */
+.ant-table.ant-table-bordered .ant-table-tbody > tr.expanded-row,
+.ant-table .ant-table-tbody > tr.expanded-row,
+tr.expanded-row {
+  background-color: #d4edff !important; /* Medium blue between white and hover color */
+  border-left: 5px solid #1890ff !important; /* More prominent blue left border */
+  position: relative !important;
+}
+
+.ant-table.ant-table-bordered .ant-table-tbody > tr.expanded-row > td,
+.ant-table .ant-table-tbody > tr.expanded-row > td,
+tr.expanded-row > td {
+  background-color: #d4edff !important; /* Match row background */
+  border-top: 1px solid #91d5ff !important; /* More visible top border */
+  border-left: none !important; /* Remove default left border */
+  border-right: none !important; /* Remove default right border */
+}
+
+/* CRITICAL: Style the expanded content area itself - LIGHT THEME ONLY */
+body:not(.dark-theme) .ant-table-tbody > tr.expanded-row + tr.ant-table-expanded-row,
+body:not(.dark-theme) .ant-table-tbody tr.ant-table-expanded-row {
+  background-color: #e8f5ff !important; /* Slightly lighter blue for expanded content */
+  border-left: 5px solid #1890ff !important; /* Continue the left border */
+  border-right: 2px solid #91d5ff !important; /* Right border for containment */
+  border-bottom: 2px solid #91d5ff !important; /* Bottom border to close the area */
+}
+
+body:not(.dark-theme) .ant-table-tbody > tr.expanded-row + tr.ant-table-expanded-row > td,
+body:not(.dark-theme) .ant-table-tbody tr.ant-table-expanded-row > td {
+  background-color: #e8f5ff !important; /* Match expanded content background */
+  padding: 8px 16px !important; /* Better padding for content */
+  border: none !important; /* Remove conflicting borders */
+}
+
+/* Style the expanded content wrapper div - LIGHT THEME ONLY */
+body:not(.dark-theme) .ant-table-expanded-row .ant-table-wrapper,
+body:not(.dark-theme) .ant-table-expanded-row > td > div {
+  background-color: #e8f5ff !important; /* Ensure child content inherits background */
+  border-radius: 0 6px 6px 0 !important; /* Rounded corners on right side */
+  padding: 8px !important;
+}
+
+/* Individual child table row hover effects - LIGHT THEME ONLY */
+body:not(.dark-theme) .ant-table-expanded-row .ant-table-tbody > tr {
+  background-color: #ffffff !important;
+  transition: background-color 0.2s ease !important;
+}
+
+body:not(.dark-theme) .ant-table-expanded-row .ant-table-tbody > tr:hover {
+  background-color: #bae0ff !important;
+}
+
+body:not(.dark-theme) .ant-table-expanded-row .ant-table-tbody > tr > td {
+  background-color: inherit !important;
+  border: 1px solid #f0f0f0 !important;
+}
+
+body:not(.dark-theme) .ant-table-expanded-row .ant-table-tbody > tr:hover > td {
+  background-color: #bae0ff !important;
+  border-color: #91d5ff !important;
+}
+
+
+/* Dark mode support for expanded rows */
+.dark-theme .ant-table.ant-table-bordered .ant-table-tbody > tr.expanded-row,
+.dark-theme .ant-table .ant-table-tbody > tr.expanded-row,
+.dark-theme tr.expanded-row {
+  background-color: #1a2332 !important; /* Medium dark blue between default and hover */
+  border-left: 5px solid #177ddc !important; /* Blue border for dark mode */
+}
+
+.dark-theme .ant-table.ant-table-bordered .ant-table-tbody > tr.expanded-row > td,
+.dark-theme .ant-table .ant-table-tbody > tr.expanded-row > td,
+.dark-theme tr.expanded-row > td {
+  background-color: #1a2332 !important; /* Match row background */
+  border-top: 1px solid #1c2431 !important; /* Subtle top border */
+  border-left: none !important; /* Remove default left border */
+  border-right: none !important; /* Remove default right border */
+}
+
+/* Dark mode expanded content area */
+.dark-theme .ant-table-tbody > tr.expanded-row + tr.ant-table-expanded-row,
+.dark-theme .ant-table-tbody tr.ant-table-expanded-row {
+  background-color: #1a1a1a !important; /* Dark background for expanded content */
+  border-left: 5px solid #177ddc !important; /* Continue the left border */
+  border-right: 2px solid #303030 !important; /* Right border for containment */
+  border-bottom: 2px solid #303030 !important; /* Bottom border to close the area */
+}
+
+.dark-theme .ant-table-tbody > tr.expanded-row + tr.ant-table-expanded-row > td,
+.dark-theme .ant-table-tbody tr.ant-table-expanded-row > td {
+  background-color: #1a1a1a !important; /* Match expanded content background */
+  border: none !important; /* Remove conflicting borders */
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-wrapper,
+.dark-theme .ant-table-expanded-row > td > div {
+  background-color: #1a1a1a !important; /* Ensure child content inherits background */
+}
+
+/* Dark mode child table rows */
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr {
+  background-color: #1f1f1f !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:hover {
+  background-color: #262626 !important;
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr > td {
+  background-color: inherit !important;
+  border: 1px solid #303030 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:hover > td {
+  background-color: #262626 !important;
+  border-color: #434343 !important;
+}
+
+

@@ -1,0 +1,1054 @@
+/* src/styles/global.css */
+
+/* Base styles */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.85);
+  background-color: #f0f2f5;
+}
+
+/* Main layout responsive styles */
+.main-content {
+  margin: 24px;
+  padding: 24px;
+  max-width: calc(100vw - 48px); /* Account for margin */
+  box-sizing: border-box;
+  height: calc(100vh - 72px - 64px); /* Full height minus top+bottom margin (48px) and header (64px) */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsive adjustments for main content */
+@media (max-width: 768px) {
+  .main-content {
+    margin: 8px;
+    padding: 16px;
+    max-width: calc(100vw - 16px);
+    height: calc(100vh - 32px - 64px); /* Mobile: top+bottom margin (16px) + header (64px) */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .main-content {
+    margin: 16px;
+    padding: 20px;
+    max-width: calc(100vw - 32px);
+    height: calc(100vh - 64px - 64px); /* Tablet: top+bottom margin (32px) + header (64px) */
+  }
+}
+
+/* Ensure all content within main-content stays within bounds */
+.main-content > * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Make content sections within main-content flex to fill height */
+.main-content .content-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Allow shrinking */
+}
+
+.main-content .content-section .ant-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content .content-section .ant-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Allow shrinking */
+  overflow: visible; /* Let child containers handle scrolling */
+}
+
+.main-content .content-section .ant-spin-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Allow shrinking */
+}
+
+/* Specific fixes for common overflow issues */
+.ant-card-extra {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ant-space {
+  max-width: 100%;
+}
+
+.ant-table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Disable forced scroll on nested tables inside expanded rows */
+/* Note: Component-specific CSS (e.g., NavMenuItemManagement.css) may override these */
+.ant-table-expanded-row .ant-table-wrapper,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-wrapper,
+.expanded-row-table-container .ant-table-wrapper {
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.ant-table-expanded-row .ant-table-content,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-content,
+.expanded-row-table-container .ant-table-content {
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+/* Make tables within flex containers fill available height */
+.main-content .content-section .ant-table-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+
+.main-content .content-section .ant-table-container {
+  height: 100%;
+}
+
+/* Material Design specific overrides when Material theme is active */
+.material-theme {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Material Design elevation shadows */
+.material-theme .ant-card {
+  border: none !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 1px 6px rgba(0,0,0,0.06) !important;
+  border-radius: 8px !important;
+}
+
+.material-theme .ant-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 12px rgba(0,0,0,0.08) !important;
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.material-theme .ant-btn {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+  border: none !important;
+}
+
+.material-theme .ant-btn:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+  transform: translateY(-1px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.material-theme .ant-btn-primary {
+  background: linear-gradient(45deg, #1976d2, #2196f3) !important;
+}
+
+.material-theme .ant-btn-primary:hover {
+  background: linear-gradient(45deg, #1565c0, #1976d2) !important;
+}
+
+.material-theme .ant-table-wrapper {
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+.material-theme .ant-table {
+  border-radius: 8px !important;
+}
+
+.material-theme .ant-table-thead > tr > th {
+  background: #f5f5f5 !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+  font-weight: 500 !important;
+  color: #424242 !important;
+}
+
+.material-theme .ant-table-tbody > tr:hover > td {
+  background: #e3f2fd !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.material-theme .ant-input,
+.material-theme .ant-select-selector {
+  border-radius: 8px !important;
+  border: 1px solid #e0e0e0 !important;
+  box-shadow: none !important;
+}
+
+.material-theme .ant-input:hover,
+.material-theme .ant-select-selector:hover {
+  border-color: #2196f3 !important;
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.1) !important;
+}
+
+.material-theme .ant-input:focus,
+.material-theme .ant-select-focused .ant-select-selector {
+  border-color: #1976d2 !important;
+}
+
+.material-theme .ant-form-item {
+  margin-bottom: 24px !important;
+}
+
+/* Dark Material theme overrides */
+.material-theme.dark-theme .ant-card {
+  background: #424242 !important;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25), 0 2px 12px rgba(0,0,0,0.15) !important;
+}
+
+.material-theme.dark-theme .ant-card:hover {
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3), 0 4px 24px rgba(0,0,0,0.2) !important;
+}
+
+.material-theme.dark-theme .ant-table-thead > tr > th {
+  background: #515151 !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid #616161 !important;
+}
+
+.material-theme.dark-theme .ant-table-tbody > tr:hover > td {
+  background: #616161 !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.material-theme.dark-theme .ant-btn {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25) !important;
+}
+
+.material-theme.dark-theme .ant-btn:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.35) !important;
+}
+
+.material-theme.dark-theme .ant-input,
+.material-theme.dark-theme .ant-select-selector {
+  background: #515151 !important;
+  border-color: #616161 !important;
+  color: #ffffff !important;
+}
+
+.material-theme.dark-theme .ant-input:hover,
+.material-theme.dark-theme .ant-select-selector:hover {
+  border-color: #2196f3 !important;
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2) !important;
+}
+
+/* Layout spacing */
+.content-section {
+  margin-bottom: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+/*!* Dark mode page header border *!*/
+/*.dark-theme .page-header {*/
+/*  border-bottom-color: rgba(255, 255, 255, 0.12);*/
+/*}*/
+
+/*.material-theme.dark-theme .page-header {*/
+/*  border-bottom-color: rgba(255, 255, 255, 0.12);*/
+/*}*/
+
+/* Card styles */
+.ant-card-head {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-card-head-title {
+  font-weight: 500;
+}
+
+/* Table styling */
+.ant-table-tbody > tr > td {
+  padding: 6px 16px; /* Reduced from 12px to 6px vertical padding */
+  transition: background-color 0.2s ease;
+}
+
+.ant-table-thead > tr > th {
+  font-weight: 600;
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 8px 16px;
+}
+
+/* Remove this conflicting hover rule - material theme handles it */
+
+/* Striped tables for better readability */
+.ant-table-striped .ant-table-tbody > tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* Form styles */
+.ant-form-item-label > label {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+/* Better input readability */
+.ant-input,
+.ant-select-selector {
+  border-color: #d9d9d9;
+}
+
+.ant-input:hover,
+.ant-select-selector:hover {
+  border-color: #40a9ff;
+}
+
+.ant-input:focus,
+.ant-select-selector:focus {
+  border-color: #1677ff;
+  box-shadow: none;
+}
+
+/* Fix double border on Input with prefix/suffix icons (affix wrapper) */
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused {
+  box-shadow: none !important;
+}
+
+.ant-input-affix-wrapper:hover {
+  border-color: #40a9ff;
+}
+
+/* Remove box-shadow on error state to prevent double border */
+.ant-input-affix-wrapper-status-error:not(.ant-input-affix-wrapper-disabled) {
+  box-shadow: none !important;
+}
+
+.ant-form-item-has-error .ant-input-affix-wrapper {
+  box-shadow: none !important;
+}
+
+/* Panel details styling */
+.panel-details {
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+.panel-details .ant-typography-secondary {
+  margin-right: 4px;
+}
+
+/* Custom utility classes */
+.text-bold {
+  font-weight: 600;
+}
+
+.text-muted {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.text-success {
+  color: #52c41a;
+}
+
+.text-error {
+  color: #ff4d4f;
+}
+
+.text-warning {
+  color: #faad14;
+}
+
+.divider-light {
+  background-color: #f0f0f0;
+  margin: 16px 0;
+}
+
+/* Data placeholder styling */
+.data-placeholder {
+  color: #d9d9d9;
+  font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .ant-table-tbody > tr > td,
+  .ant-table-thead > tr > th {
+    padding: 4px 8px; /* Further reduced padding on small screens */
+  }
+}
+
+/* Switch component alignment */
+.ant-form-item .ant-switch {
+  margin: 4px 0;
+}
+
+/* Tag styling */
+.ant-tag {
+  margin-right: 4px;
+}
+
+/* Better tabs spacing */
+.ant-tabs-tab {
+  padding: 12px 16px;
+}
+
+/* Fix drawer footer padding */
+.ant-drawer-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #f0f0f0;
+  background-color: #fff;
+}
+
+/* Fix pagination alignment */
+.ant-pagination {
+  margin-top: 16px;
+  text-align: right;
+}
+
+/* Styling for inactive rows */
+.inactive-row {
+  background-color: #fafafa;
+  color: #999;
+}
+
+.inactive-row td {
+  opacity: 0.7;
+}
+
+.inactive-row:hover > td {
+  background-color: #f0f0f0 !important;
+  opacity: 0.9;
+}
+
+/* Ensure the active/inactive status is clearly visible */
+.ant-tag.inactive-tag {
+  background-color: #f5f5f5;
+  border-color: #d9d9d9;
+  color: #999;
+}
+
+/* Style for active switches */
+.ant-switch-checked {
+  background-color: #52c41a;
+}
+
+/* Style for inactive switches */
+.ant-switch:not(.ant-switch-checked) {
+  background-color: #ff4d4f;
+}
+
+/* ========================================
+   PAGE-LEVEL EDIT MODE ENHANCEMENTS
+   ======================================== */
+
+/* Edit mode indicator styling */
+.edit-mode-indicator {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: linear-gradient(90deg, #e6f7ff 0%, #f0f9ff 100%);
+  border: 1px solid #91d5ff;
+  border-radius: 16px;
+  color: #1677ff;
+  font-weight: 500;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.edit-mode-indicator::before {
+  content: '✏️';
+  margin-right: 4px;
+}
+
+/* Validation error row highlighting */
+.validation-error-row {
+  background-color: #fff2f0 !important;
+  border-left: 3px solid #ff4d4f;
+}
+
+.validation-error-row:hover {
+  background-color: #ffe7e6 !important;
+}
+
+.validation-error-row td {
+  border-bottom-color: #ffccc7;
+}
+
+/* Enhanced tab styling for validation states */
+.ant-tabs-tab-with-remove .anticon-close {
+  display: none;
+}
+
+.ant-tabs-tab[aria-selected='true'] {
+  background-color: #f0f9ff;
+}
+
+/* Tab validation indicators */
+.ant-tabs-tab .anticon-check-circle {
+  color: #52c41a;
+  font-size: 12px;
+}
+
+.ant-tabs-tab .anticon-exclamation-circle {
+  color: #ff4d4f;
+  font-size: 12px;
+  animation: pulse-error 2s infinite;
+}
+
+@keyframes pulse-error {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Edit mode form enhancements */
+/* Only apply border to wrapper, not the inner input inside affix-wrapper */
+.ant-form-item-has-error .ant-input:not(.ant-input-affix-wrapper .ant-input),
+.ant-form-item-has-error .ant-input-affix-wrapper,
+.ant-form-item-has-error .ant-select-selector,
+.ant-form-item-has-error .ant-picker {
+  border-color: #ff4d4f !important;
+  box-shadow: none !important;
+}
+
+/* Remove border from inner input when inside affix-wrapper */
+.ant-form-item-has-error .ant-input-affix-wrapper .ant-input {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove double border on focus state for inputs inside affix-wrapper */
+.ant-input-affix-wrapper .ant-input,
+.ant-input-affix-wrapper .ant-input:focus,
+.ant-input-affix-wrapper-focused .ant-input {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Remove box-shadow from affix-wrapper on focus */
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused,
+.ant-input-affix-wrapper:focus-within {
+  box-shadow: none !important;
+}
+
+/* Override browser autofill background color */
+.ant-input:-webkit-autofill,
+.ant-input:-webkit-autofill:hover,
+.ant-input:-webkit-autofill:focus,
+.ant-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: inherit !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Enhanced form field focus states in edit mode */
+.ant-form:not([disabled]) .ant-input:focus,
+.ant-form:not([disabled]) .ant-select-focused .ant-select-selector,
+.ant-form:not([disabled]) .ant-picker-focused {
+  border-color: #1677ff;
+}
+
+/* Read-only form styling */
+.ant-form[disabled] {
+  opacity: 0.8;
+}
+
+.ant-form[disabled] .ant-input,
+.ant-form[disabled] .ant-select-selector,
+.ant-form[disabled] .ant-picker {
+  background-color: #f5f5f5;
+  cursor: default;
+}
+
+/* Action button styling */
+.edit-mode-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.edit-mode-actions .ant-btn-primary {
+  background: #52c41a;
+  border-color: #52c41a;
+}
+
+.edit-mode-actions .ant-btn-primary:hover {
+  background: #73d13d;
+  border-color: #73d13d;
+}
+
+/* Validation summary styling */
+.validation-summary {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  border-radius: 6px;
+  border-left: 4px solid #ff4d4f;
+}
+
+.validation-summary-title {
+  font-weight: 600;
+  color: #cf1322;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.validation-summary-title::before {
+  content: '⚠️';
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.validation-summary-item {
+  color: #cf1322;
+  font-size: 14px;
+  margin-bottom: 4px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.validation-summary-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.validation-summary-item strong {
+  color: #a8071a;
+}
+
+/* Enhanced unsaved changes indicator */
+.unsaved-changes-indicator {
+  padding: 8px 16px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.unsaved-changes-indicator.edit-mode {
+  background: linear-gradient(135deg, #fff7e6 0%, #fffbe6 100%);
+  border: 1px solid #ffd591;
+  color: #d46b08;
+}
+
+.unsaved-changes-indicator.has-changes {
+  background: linear-gradient(135deg, #fffbe6 0%, #fff1b8 100%);
+  border: 1px solid #ffe58f;
+  color: #d48806;
+}
+
+.unsaved-changes-indicator::before {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.unsaved-changes-indicator.edit-mode::before {
+  content: '✏️';
+}
+
+.unsaved-changes-indicator.has-changes::before {
+  content: '⚠️';
+}
+
+/* Page-level validation improvements */
+.required-field-indicator {
+  color: #ff4d4f;
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+/* Enhanced table edit mode styling */
+.ant-table-tbody .ant-table-cell-editing {
+  background-color: rgba(22, 119, 255, 0.05);
+  border: 1px solid #91d5ff;
+  padding: 4px 8px !important;
+}
+
+/* Disabled state improvements */
+.ant-btn:disabled {
+  opacity: 0.5;
+}
+
+.ant-input:disabled,
+.ant-select-disabled .ant-select-selector {
+  background-color: #f5f5f5;
+  border-color: #d9d9d9;
+  color: rgba(0, 0, 0, 0.25);
+}
+
+/* Dark mode disabled text input improvements */
+.dark-theme .ant-input:disabled {
+  background-color: #404040 !important;
+  border-color: #595959 !important;
+  color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.material-theme.dark-theme .ant-input:disabled {
+  background-color: #404040 !important;
+  border-color: #595959 !important;
+  color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Loading state improvements */
+.ant-spin-container {
+  transition: opacity 0.3s;
+}
+
+.ant-spin-blur {
+  opacity: 0.5;
+}
+
+/* Mobile responsiveness for edit mode */
+@media (max-width: 768px) {
+  .edit-mode-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-mode-actions .ant-btn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .edit-mode-actions .ant-btn:last-child {
+    margin-bottom: 0;
+  }
+
+  .unsaved-changes-indicator {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+/* Samples table container styling */
+.samples-table-container {
+  background-color: #fafafa;
+  border-radius: 6px;
+}
+
+/* Dark mode styling for samples table container */
+.dark-theme .samples-table-container {
+  background-color: #424242;
+}
+
+.material-theme.dark-theme .samples-table-container {
+  background-color: #424242;
+}
+
+/* Print styles for edit mode */
+@media print {
+  .edit-mode-actions,
+  .validation-summary,
+  .unsaved-changes-indicator {
+    display: none !important;
+  }
+
+  .validation-error-row {
+    background-color: transparent !important;
+    border-left: none !important;
+  }
+}
+
+/* ========================================
+   RESPONSIVE ELLIPSIS FOR SELECT DROPDOWNS
+   ======================================== */
+
+/* Apply ellipsis to the selected value display in Select components */
+.ellipsis-select .ant-select-selector .ant-select-selection-item {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  display: block !important;
+}
+
+/* Ensure the placeholder also has ellipsis */
+.ellipsis-select .ant-select-selector .ant-select-selection-placeholder {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  display: block !important;
+}
+
+/* Ensure single select value displays properly with ellipsis */
+.ellipsis-select.ant-select-single .ant-select-selector {
+  overflow: hidden !important;
+}
+
+/* For the dropdown options - allow full text to be visible */
+.ant-select-dropdown .ant-select-item-option-content {
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+/* ========================================
+   DARK THEME OVERRIDES
+   ======================================== */
+
+/* Base body styles for dark theme */
+.dark-theme {
+  color: rgba(255, 255, 255, 0.85);
+  background-color: #141414;
+}
+
+/* Card styles for dark theme */
+.dark-theme .ant-card-head {
+  border-bottom: 1px solid #303030;
+}
+
+/* Table styling for dark theme */
+.dark-theme .ant-table-thead > tr > th {
+  background-color: #1f1f1f;
+  border-bottom: 1px solid #303030;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dark-theme .ant-table-striped .ant-table-tbody > tr:nth-child(even) {
+  background-color: #1f1f1f;
+}
+
+/* Form styles for dark theme */
+.dark-theme .ant-form-item-label > label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Input styles for dark theme */
+.dark-theme .ant-input,
+.dark-theme .ant-select-selector {
+  border-color: #434343;
+}
+
+.dark-theme .ant-input:hover,
+.dark-theme .ant-select-selector:hover {
+  border-color: #177ddc;
+}
+
+.dark-theme .ant-input-affix-wrapper:hover {
+  border-color: #177ddc;
+}
+
+/* Panel details styling for dark theme */
+.dark-theme .panel-details {
+  background-color: #1f1f1f;
+}
+
+/* Text utilities for dark theme */
+.dark-theme .text-muted {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Divider for dark theme */
+.dark-theme .divider-light {
+  background-color: #303030;
+}
+
+/* Data placeholder styling for dark theme */
+.dark-theme .data-placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Drawer footer for dark theme */
+.dark-theme .ant-drawer-footer {
+  border-top: 1px solid #303030;
+  background-color: #1f1f1f;
+}
+
+/* Inactive row styling for dark theme */
+.dark-theme .inactive-row {
+  background-color: #1f1f1f;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.dark-theme .inactive-row:hover > td {
+  background-color: #2a2a2a !important;
+}
+
+/* Inactive tag for dark theme */
+.dark-theme .ant-tag.inactive-tag {
+  background-color: #1f1f1f;
+  border-color: #434343;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Edit mode indicator for dark theme */
+.dark-theme .edit-mode-indicator {
+  background: linear-gradient(90deg, #111d2c 0%, #0d1117 100%);
+  border: 1px solid #177ddc;
+  color: #177ddc;
+}
+
+/* Validation error row for dark theme */
+.dark-theme .validation-error-row {
+  background-color: #2a1215 !important;
+}
+
+.dark-theme .validation-error-row:hover {
+  background-color: #3a1a1f !important;
+}
+
+.dark-theme .validation-error-row td {
+  border-bottom-color: #5c2b2b;
+}
+
+/* Tab styling for dark theme */
+.dark-theme .ant-tabs-tab[aria-selected='true'] {
+  background-color: #111d2c;
+}
+
+/* Read-only form styling for dark theme */
+.dark-theme .ant-form[disabled] .ant-input,
+.dark-theme .ant-form[disabled] .ant-select-selector,
+.dark-theme .ant-form[disabled] .ant-picker {
+  background-color: #1f1f1f;
+}
+
+/* Edit mode actions for dark theme */
+.dark-theme .edit-mode-actions {
+  background: #1f1f1f;
+  border: 1px solid #303030;
+}
+
+/* Validation summary for dark theme */
+.dark-theme .validation-summary {
+  background: #2a1215;
+  border: 1px solid #5c2b2b;
+}
+
+.dark-theme .validation-summary-title {
+  color: #ff7875;
+}
+
+.dark-theme .validation-summary-item {
+  color: #ff7875;
+}
+
+.dark-theme .validation-summary-item strong {
+  color: #ff4d4f;
+}
+
+/* Unsaved changes indicator for dark theme */
+.dark-theme .unsaved-changes-indicator.edit-mode {
+  background: linear-gradient(135deg, #2b1d11 0%, #1f1a0f 100%);
+  border: 1px solid #d48806;
+  color: #ffc53d;
+}
+
+.dark-theme .unsaved-changes-indicator.has-changes {
+  background: linear-gradient(135deg, #2b2111 0%, #1f1d0f 100%);
+  border: 1px solid #d48806;
+  color: #ffc53d;
+}
+
+/* Table cell editing for dark theme */
+.dark-theme .ant-table-tbody .ant-table-cell-editing {
+  background-color: rgba(23, 125, 220, 0.1);
+  border: 1px solid #177ddc;
+}
+
+/* Disabled state for dark theme */
+.dark-theme .ant-input:disabled,
+.dark-theme .ant-select-disabled .ant-select-selector {
+  background-color: #1f1f1f;
+  border-color: #434343;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* Expand icon for dark theme */
+.dark-theme .ant-table-row-expand-icon {
+  background: #1f1f1f;
+  border-color: #434343;
+}
+
+.dark-theme .ant-table-row-expand-icon-cell {
+  border-right: 1px solid #303030;
+}
+
+/* ========================================
+   EXPANDED ROW DARK THEME OVERRIDES
+   (Higher specificity to override component CSS)
+   ======================================== */
+
+body.dark-theme .ant-table-tbody tr.ant-table-expanded-row,
+body.dark-theme .ant-table-tbody > tr.expanded-row + tr.ant-table-expanded-row,
+html body.dark-theme .ant-table-tbody tr.ant-table-expanded-row {
+  background-color: #1a1a1a !important;
+  border-left: 5px solid #177ddc !important;
+  border-right: 2px solid #303030 !important;
+  border-bottom: 2px solid #303030 !important;
+}
+
+body.dark-theme .ant-table-tbody tr.ant-table-expanded-row > td,
+body.dark-theme .ant-table-tbody > tr.expanded-row + tr.ant-table-expanded-row > td,
+html body.dark-theme .ant-table-tbody tr.ant-table-expanded-row > td {
+  background-color: #1a1a1a !important;
+  border: none !important;
+}
+
+body.dark-theme .ant-table-expanded-row .ant-table-wrapper,
+body.dark-theme .ant-table-expanded-row > td > div,
+html body.dark-theme .ant-table-expanded-row .ant-table-wrapper {
+  background-color: #1a1a1a !important;
+}
+
+body.dark-theme .ant-table-expanded-row .ant-table-tbody > tr,
+html body.dark-theme .ant-table-expanded-row .ant-table-tbody > tr {
+  background-color: #1f1f1f !important;
+}
+
+body.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:hover,
+html body.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:hover {
+  background-color: #262626 !important;
+}
+
+body.dark-theme .ant-table-expanded-row .ant-table-tbody > tr > td,
+html body.dark-theme .ant-table-expanded-row .ant-table-tbody > tr > td {
+  background-color: inherit !important;
+  border: 1px solid #303030 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+body.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:hover > td,
+html body.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:hover > td {
+  background-color: #262626 !important;
+  border-color: #434343 !important;
+}
+
+/* Autofill override for dark theme - uses #515151 to match input background */
+.dark-theme input:-webkit-autofill,
+.dark-theme input:-webkit-autofill:hover,
+.dark-theme input:-webkit-autofill:focus,
+.dark-theme input:-webkit-autofill:active,
+.dark-theme .ant-input:-webkit-autofill,
+.dark-theme .ant-input:-webkit-autofill:hover,
+.dark-theme .ant-input:-webkit-autofill:focus,
+.dark-theme .ant-input:-webkit-autofill:active,
+.dark-theme .ant-input-affix-wrapper input:-webkit-autofill,
+.dark-theme .ant-input-affix-wrapper input:-webkit-autofill:hover,
+.dark-theme .ant-input-affix-wrapper input:-webkit-autofill:focus,
+.dark-theme .ant-input-affix-wrapper input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #424242 inset !important;
+  box-shadow: 0 0 0 1000px #424242 inset !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.85) !important;
+  caret-color: rgba(255, 255, 255, 0.85) !important;
+  transition: background-color 600000s 0s, color 600000s 0s !important;
+}

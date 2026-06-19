@@ -1,0 +1,77 @@
+﻿@using Microsoft.Extensions.Hosting
+<div class="app-main-toolbar">
+    <div class="d-flex flex-column gap-3 align-items-center">
+        <div class="d-flex flex-column align-items-center">
+            <a href="Identity/Account/Manage" class="circle">
+                <img
+                    src="https://api.dicebear.com/7.x/micah/svg?seed=Cali&backgroundType=gradientLinear&backgroundColor=ffdfbf,c0aede,b6e3f4"
+                    alt="avatar"/>
+            </a>
+            <p class="color-white-secondary text-xsm text-break text-center mb-0">@_fullNameOfUser</p>
+        </div>
+        <div class="hr-divider"></div>
+        
+        @if (WebHostEnvironment.EnvironmentName != "Production")
+        {
+            <TelerikPopover @ref="@PopoverRef"
+                            Class="env-popover"
+                            Position="@PopoverPosition.Left"
+                            Width="300px"
+                            ActionsLayout="PopoverActionsLayoutAlign.Center"
+                            AnimationType="@AnimationType.Fade"
+                            AnchorSelector=".env-div"
+                            Collision="@PopoverCollision.Flip"
+                            Offset="20"
+                            ShowOn="@PopoverShowOn.Click">
+                <PopoverHeader>
+                    Configurations
+                </PopoverHeader>
+                <PopoverContent>
+                    <div class="d-flex justify-content-between py-2">
+                        <p class="text-sm color-white-secondary mb-0">
+                            Environment
+                        </p>
+                        <p class="text-sm color-white-primary mb-0">
+                            @WebHostEnvironment.EnvironmentName
+                        </p>
+                    </div>
+                    <div class="hr-divider"></div>
+                    <div class="d-flex justify-content-between py-2">
+                        <p class="text-sm color-white-secondary mb-0">
+                            Database
+                        </p>
+                        <p class="text-sm color-white-primary mb-0">
+                            @LimsContextFactory.DatabaseName
+                        </p>
+                    </div>
+                </PopoverContent>
+                <PopoverActions>
+                </PopoverActions>
+            </TelerikPopover>
+            <div class="env-div color-white-primary text-sm @_currentEnv" @onclick="OpenPopover">
+                @_currentEnv
+            </div>
+        }
+    </div>
+
+    <a href="Identity/Account/LogOut" class="logout-a">
+        <i class="fa fa-power-off toolbar-icon logout-icon" aria-hidden="true"></i>
+    </a>
+</div>
+
+@code {
+    
+}
+
+<style>
+    .env-popover, .env-popover .k-popover-actions, .env-popover .k-popover-header {
+        border-radius: 8px !important;
+    }
+    .env-popover .k-popover-inner, .env-popover .k-popover-header {
+        background: #161616;
+        color: var(--primary-font-color);
+    }
+    .env-popover .k-popover-callout.k-callout-e {
+        background: #161616;
+    }
+</style>

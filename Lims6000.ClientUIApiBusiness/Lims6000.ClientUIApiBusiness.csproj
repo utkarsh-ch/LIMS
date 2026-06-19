@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup Label="Globals">
+    <SccProjectName></SccProjectName>
+    <SccProvider></SccProvider>
+    <SccAuxPath></SccAuxPath>
+    <SccLocalPath></SccLocalPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Batches\**" />
+    <EmbeddedResource Remove="Batches\**" />
+    <None Remove="Batches\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NCLims.Business\NCLims.Business.csproj" />
+    <ProjectReference Include="..\NCLims.ConfidentCannabisApi\NCLims.ConfidentCannabisApi.csproj" />
+    <ProjectReference Include="..\NCLims.Data\NCLims.Data.csproj" />
+    <ProjectReference Include="..\NCLims.Models\NCLims.Models.csproj" />
+    <ProjectReference Include="..\NCLims.MetrcApi\NCLims.MetrcApi.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Batch\" />
+  </ItemGroup>
+
+</Project>

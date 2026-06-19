@@ -1,0 +1,258 @@
+@layer tailwind-base {
+  @tailwind base;
+}
+@layer tailwind-components {
+  @tailwind components;
+}
+@layer tailwind-utilities {
+  @tailwind utilities;
+}
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(0, 0, 0, 0.87);
+  background-color: white;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+}
+
+/* AG-Grid performance optimizations */
+.ag-body-viewport {
+  transform: translateZ(0); /* Forces GPU rendering */
+  will-change: transform; /* Optimizes rendering */
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
+/* Dark mode color adjustments */
+.dark {
+  color-scheme: dark;
+}
+
+/* Root element styling for theme support */
+#root {
+  background-color: hsl(var(--heroui-background));
+  min-height: 100vh;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dark mode root background */
+.dark #root {
+  background-color: hsl(var(--heroui-background));
+}
+
+/* Smooth transition for theme changes */
+html, body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Prevent flashing during theme switch */
+html {
+  background-color: var(--heroui-colors-background);
+}
+
+/* Theme-friendly scrollbar styles */
+/* Light mode scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fcfcfd; /* Light mode odd row color */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(209 213 219); /* gray-300 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(156 163 175); /* gray-400 */
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: #111113; /* Dark mode odd row color */
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgb(75 85 99); /* gray-600 */
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgb(107 114 128); /* gray-500 */
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(209 213 219) #fcfcfd;
+}
+
+.dark * {
+  scrollbar-color: rgb(75 85 99) #111113;
+}
+
+/* Modal aspect ratio for QR modal */
+.modal {
+  aspect-ratio: 10 / 16;
+  max-height: 90vh;
+  max-width: 90vw;
+}
+
+/* (Reverted) Removed custom modal-input styles to preserve NCInput theme */
+
+/* Fix overlay container overflow issues */
+[data-overlay-container] {
+  overflow: visible !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  background-color: hsl(var(--heroui-background)) !important;
+}
+
+/* Ensure overlay containers don't interfere with layout when NOT active */
+[data-overlay-container="false"] {
+  overflow: visible !important;
+  height: auto !important;
+  position: static !important;
+}
+
+/* Modal overlay containers when active */
+[data-overlay-container="true"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: auto !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+}
+
+/* Allow interaction with modal content */
+[data-overlay-container="true"] > * {
+  pointer-events: auto !important;
+}
+
+/* Targeted autofill fix - only for non-AG-Grid inputs */
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) input:-webkit-autofill,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) input:-webkit-autofill:hover,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) input:-webkit-autofill:focus,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) input:-webkit-autofill:active,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) textarea:-webkit-autofill,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) textarea:-webkit-autofill:hover,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) textarea:-webkit-autofill:focus,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) textarea:-webkit-autofill:active,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) select:-webkit-autofill,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) select:-webkit-autofill:hover,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) select:-webkit-autofill:focus,
+:not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) select:-webkit-autofill:active {
+  -webkit-text-fill-color: inherit !important;
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  background-clip: text !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Dark mode specific autofill styles - only for non-AG-Grid inputs */
+.dark :not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) input:-webkit-autofill,
+.dark :not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) input:-webkit-autofill:hover,
+.dark :not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) input:-webkit-autofill:focus,
+.dark :not(.ag-theme-quartz) :not(.ag-theme-alpine) :not(.ag-theme-alpine-dark) input:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* AG-Grid Alpine dark theme support */
+.ag-theme-alpine-dark {
+  --ag-background-color: #181d1f;
+  --ag-foreground-color: #fff;
+  --ag-border-color: #68686e;
+  --ag-secondary-border-color: rgba(88, 86, 82, 0.5);
+  --ag-header-background-color: #222628;
+  --ag-odd-row-background-color: #222628;
+  --ag-control-panel-background-color: #222628;
+}
+
+/* AG-Grid row vertical alignment fixes */
+.ag-theme-alpine .ag-row,
+.ag-theme-alpine-dark .ag-row {
+  align-items: center;
+}
+
+.ag-theme-alpine .ag-cell,
+.ag-theme-alpine-dark .ag-cell {
+  display: flex !important;
+  align-items: center !important;
+  line-height: normal !important;
+}
+
+/* Fix for cells with custom renderers */
+.ag-theme-alpine .ag-cell-wrapper,
+.ag-theme-alpine-dark .ag-cell-wrapper {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Ensure text content is properly aligned */
+.ag-theme-alpine .ag-cell-value,
+.ag-theme-alpine-dark .ag-cell-value {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}

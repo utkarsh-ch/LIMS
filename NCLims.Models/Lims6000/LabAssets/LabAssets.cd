@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="NCLims.Models.NewBatch.LabAssets.LabAssetType" Collapsed="true">
+    <Position X="0.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAADEARBAAAAAAAAAACAAAAAgCBAAAAAEACAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabAssetType.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="LabAssets" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.LabAsset" Collapsed="true">
+    <Position X="3.75" Y="1.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAABAAQAAAAAAAAAAQAAIAACAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabAsset.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.DurableLabAsset" Collapsed="true">
+    <Position X="0.75" Y="2.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAgAABAAAAAKAAACAAIBAAAAAIABAgAAAAgQIAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\DurableLabAsset.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.ReagentLabAsset" Collapsed="true">
+    <Position X="3.75" Y="2.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\ReagentLabAsset.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.PreparedReagentLabAsset" Collapsed="true">
+    <Position X="0.75" Y="4" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\PreparedReagentLabAsset.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.PurchasedReagentLabAsset" Collapsed="true">
+    <Position X="3.75" Y="4" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AIgiAAAAAAAghABkRAACgAAAAEAAAAAAAAAAggAAAIA=</HashCode>
+      <FileName>NewBatch\LabAssets\PurchasedReagentLabAsset.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="LabAssetVendor" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="NCLims.Models.NewBatch.LabAssets.LabAssetVendor" Collapsed="true">
+    <Position X="5.25" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAEgCAAgAAIIAAkAAQAAAIAAAAAAAAAJAEAAAA=</HashCode>
+      <FileName>NewBatch\LabAssets\LabAssetVendor.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

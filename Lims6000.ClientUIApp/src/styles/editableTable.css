@@ -1,0 +1,450 @@
+/* src/styles/editableTable.css */
+/* Styles for editable tables used in the application */
+
+.editable-row {
+  transition: all 0.3s;
+}
+
+.editable-row:hover td {
+  background-color: #e6f7ff;
+}
+
+.editable-row .ant-form-item-explain {
+  position: absolute;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Highlight the cell being edited */
+td.ant-table-cell-editing {
+  background-color: rgba(24, 144, 255, 0.1);
+  border: 1px solid #1890ff;
+  padding: 4px 8px !important;
+}
+
+/* Style for action buttons */
+.editable-row .ant-btn {
+  padding: 0 8px;
+  height: 28px;
+}
+
+.editable-row .ant-btn:not(:last-child) {
+  margin-right: 4px;
+}
+
+/* Ensure select dropdowns have proper spacing */
+.ant-select-dropdown {
+  padding: 0;
+}
+
+.ant-select-item {
+  padding: 8px 12px;
+}
+
+/* Style for validation errors */
+.ant-form-item-has-error .ant-input,
+.ant-form-item-has-error .ant-select-selector,
+.ant-form-item-has-error .ant-picker {
+  border-color: #ff4d4f !important;
+}
+
+/* Add spacing for datepicker in table cells */
+.ant-picker {
+  width: 100%;
+}
+
+/* Fix padding in form items inside tables */
+.ant-table-cell .ant-form-item {
+  margin-bottom: 0;
+}
+
+/* Style for empty data cells */
+.ant-table-cell .data-placeholder {
+  color: #d9d9d9;
+  font-style: italic;
+}
+
+/* Improve tag display in tables */
+.ant-table-cell .ant-tag {
+  margin-right: 0;
+}
+
+/* Improved table readability with compact rows */
+.ant-table-tbody > tr > td {
+  padding: 6px 16px; /* Reduced from 12px to 6px for more compact rows */
+}
+
+/* Enhanced table headers */
+.ant-table-thead > tr > th {
+  font-weight: 600;
+  background-color: #e6e9ed;
+  border-bottom: 2px solid #d0d4d9;
+  padding: 10px 16px; /* Reduced from 14px to 10px */
+  color: #333;
+}
+
+.ant-table-row:hover {
+  background-color: #e6f7ff;
+}
+
+/* Better hover states for parent and child tables */
+.ant-table-tbody > tr.ant-table-row:hover > td {
+  background-color: #e6f7ff !important;
+}
+
+/* Highlight expandable rows */
+.ant-table-row-expand-icon-cell {
+  border-right: 1px solid #f0f0f0;
+}
+
+/* Make expand/collapse icon more noticeable */
+.ant-table-row-expand-icon {
+  background: #f0f2f5;
+  border-color: #d9d9d9;
+}
+
+/* Striped tables for better readability */
+.ant-table-striped .ant-table-tbody > tr:nth-child(even) {
+  background-color: #f5f7fa;
+}
+
+/* Zebra striping for nested tables */
+.ant-table-expanded-row .ant-table-tbody > tr:nth-child(odd) {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.ant-table-expanded-row .ant-table-tbody > tr:nth-child(even) {
+  background-color: rgba(245, 247, 250, 0.7);
+}
+
+/* Style for expanded rows */
+.ant-table-expanded-row > td {
+  padding: 8px 8px !important; /* Reduced from 16px to 8px */
+  background-color: #f5f7fa !important;
+  border-bottom: 1px dashed #d9d9d9 !important;
+}
+
+/* Add a subtle left border to indicate hierarchy */
+.ant-table-expanded-row .ant-table {
+  border-left: 3px solid #1677ff;
+  margin-left: 10px;
+}
+
+/* Subtable header styling */
+.ant-table-expanded-row .ant-table-thead > tr > th {
+  background-color: #f0f2f5;
+  font-weight: 500;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+/* Style for action column */
+.ant-table-cell.action-column {
+  text-align: center;
+  width: 120px;
+  background-color: #fafbfc;
+  border-left: 1px solid #f0f0f0;
+}
+
+/* Make editable inputs more prominent */
+.ant-table-cell-editing .ant-input:focus,
+.ant-table-cell-editing .ant-select-focused .ant-select-selector,
+.ant-table-cell-editing .ant-picker-focused {
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* Make the action buttons more visible */
+.ant-table-row:hover .operation-buttons {
+  opacity: 1;
+}
+
+.operation-buttons {
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+/* ========================================
+   DARK THEME OVERRIDES FOR EDITABLE TABLES
+   ======================================== */
+
+/* Row hover for dark theme */
+.dark-theme .editable-row:hover td {
+  background-color: #111d2c;
+}
+
+/* Cell editing for dark theme */
+.dark-theme td.ant-table-cell-editing {
+  background-color: rgba(23, 125, 220, 0.15);
+  border: 1px solid #177ddc;
+}
+
+/* Data placeholder for dark theme */
+.dark-theme .ant-table-cell .data-placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Table headers for dark theme */
+.dark-theme .ant-table-thead > tr > th {
+  background-color: #1f1f1f;
+  border-bottom: 2px solid #303030;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Row hover for dark theme */
+.dark-theme .ant-table-row:hover {
+  background-color: #111d2c;
+}
+
+.dark-theme .ant-table-tbody > tr.ant-table-row:hover > td {
+  background-color: #111d2c !important;
+}
+
+/* Expand icon cell for dark theme */
+.dark-theme .ant-table-row-expand-icon-cell {
+  border-right: 1px solid #303030;
+}
+
+/* Expand/collapse icon for dark theme */
+.dark-theme .ant-table-row-expand-icon {
+  background: #1f1f1f;
+  border-color: #434343;
+}
+
+/* Striped tables for dark theme */
+.dark-theme .ant-table-striped .ant-table-tbody > tr:nth-child(even) {
+  background-color: #1a1a1a;
+}
+
+/* Zebra striping for nested tables in dark theme */
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:nth-child(odd) {
+  background-color: rgba(30, 30, 30, 0.7);
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:nth-child(even) {
+  background-color: rgba(26, 26, 26, 0.7);
+}
+
+/* Expanded row styling for dark theme */
+.dark-theme .ant-table-expanded-row > td {
+  background-color: #1a1a1a !important;
+  border-bottom: 1px dashed #434343 !important;
+}
+
+/* Expanded row wrapper and container for dark theme */
+.dark-theme .ant-table-expanded-row .ant-table-wrapper {
+  background-color: #1a1a1a;
+}
+
+.dark-theme .ant-table-expanded-row .ant-table {
+  background-color: #1a1a1a;
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-container {
+  background-color: #1a1a1a;
+}
+
+/* Subtable header styling for dark theme */
+.dark-theme .ant-table-expanded-row .ant-table-thead > tr > th {
+  background-color: #262626 !important;
+  border-bottom: 1px solid #434343;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Subtable body cells for dark theme */
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr > td {
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #303030;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Subtable row hover for dark theme */
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:hover > td {
+  background-color: #262626 !important;
+}
+
+/* Action column for dark theme */
+.dark-theme .ant-table-cell.action-column {
+  background-color: #1a1a1a;
+  border-left: 1px solid #303030;
+}
+
+/* Editing input focus states for dark theme */
+.dark-theme .ant-table-cell-editing .ant-input:focus,
+.dark-theme .ant-table-cell-editing .ant-select-focused .ant-select-selector,
+.dark-theme .ant-table-cell-editing .ant-picker-focused {
+  box-shadow: 0 0 0 2px rgba(23, 125, 220, 0.3);
+}
+
+/* Override light-colored expanded row styles in dark theme */
+.dark-theme .ant-table-tbody tr.ant-table-expanded-row,
+.dark-theme .ant-table-tbody > tr.expanded-row + tr.ant-table-expanded-row {
+  background-color: #1a1a1a !important;
+  border-left: 5px solid #177ddc !important;
+  border-right: 2px solid #303030 !important;
+  border-bottom: 2px solid #303030 !important;
+}
+
+.dark-theme .ant-table-tbody tr.ant-table-expanded-row > td,
+.dark-theme .ant-table-tbody > tr.expanded-row + tr.ant-table-expanded-row > td {
+  background-color: #1a1a1a !important;
+  border: none !important;
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-wrapper,
+.dark-theme .ant-table-expanded-row > td > div {
+  background-color: #1a1a1a !important;
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr {
+  background-color: #1f1f1f !important;
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:hover {
+  background-color: #262626 !important;
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr > td {
+  background-color: inherit !important;
+  border: 1px solid #303030 !important;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dark-theme .ant-table-expanded-row .ant-table-tbody > tr:hover > td {
+  background-color: #262626 !important;
+  border-color: #434343 !important;
+}
+
+/* ========================================
+   NESTED TABLE SCROLLBAR FIX
+   Remove unnecessary scrollbars from nested tables in expanded rows
+   Uses high specificity to override inline styles
+   ======================================== */
+
+/* Remove fixed height and scrollbar from nested tables inside expanded rows */
+.ant-table-expanded-row .ant-table-body,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-body,
+.ant-table-tbody > tr.ant-table-expanded-row > td .ant-table-body {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  overflow-x: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.ant-table-expanded-row .ant-table-container,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-container,
+.ant-table-tbody > tr.ant-table-expanded-row > td .ant-table-container {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Ensure nested table wrapper doesn't create extra scrollbars */
+.ant-table-expanded-row .ant-table-wrapper,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-wrapper,
+.ant-table-tbody > tr.ant-table-expanded-row > td .ant-table-wrapper {
+  overflow: visible !important;
+}
+
+.ant-table-expanded-row .ant-spin-nested-loading,
+.ant-table-expanded-row .ant-spin-container,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-spin-nested-loading,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-spin-container {
+  overflow: visible !important;
+}
+
+/* Remove scroll from the table element itself in expanded rows */
+.ant-table-expanded-row .ant-table,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table,
+.ant-table-tbody > tr.ant-table-expanded-row > td .ant-table {
+  overflow: visible !important;
+}
+
+/* Critical: Override inline overflow styles on .ant-table-content */
+.ant-table-expanded-row .ant-table-content,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-content,
+.ant-table-tbody > tr.ant-table-expanded-row > td .ant-table-content,
+.ant-table-expanded-row .ant-table-content[style],
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-content[style],
+.ant-table-tbody > tr.ant-table-expanded-row > td .ant-table-content[style],
+tr.ant-table-expanded-row td .ant-table-content {
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
+
+/* Target the specific scroll container that Ant Design creates */
+.ant-table-expanded-row .ant-table-body-inner,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-body-inner {
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* Ensure the tbody doesn't create scrollbars */
+.ant-table-expanded-row .ant-table-tbody,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-tbody {
+  overflow: visible !important;
+}
+
+/* Remove any fixed/sticky positioning that could cause scroll containers */
+.ant-table-expanded-row .ant-table-header,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-header {
+  overflow: visible !important;
+}
+
+/* Comprehensive override for all scroll-related styles in expanded rows */
+.ant-table-expanded-row *,
+.ant-table-tbody > tr.ant-table-expanded-row * {
+  max-height: unset;
+}
+
+/* Fix for horizontal scroll in expanded rows - let parent container handle overflow */
+.ant-table-expanded-row > td,
+.ant-table-tbody > tr.ant-table-expanded-row > td {
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+/* Ensure nested table doesn't create its own scroll context */
+.ant-table-expanded-row .ant-table-scroll,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-scroll {
+  overflow: visible !important;
+}
+
+/* Override for tables with scroll prop inside expanded rows */
+.ant-table-expanded-row .ant-table-scroll-horizontal,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-scroll-horizontal {
+  overflow: visible !important;
+}
+
+.ant-table-expanded-row .ant-table-scroll-horizontal .ant-table-content,
+.ant-table-tbody > tr.ant-table-expanded-row .ant-table-scroll-horizontal .ant-table-content {
+  overflow: visible !important;
+}
+
+/* Container class for expanded row tables - prevent nested scroll */
+.expanded-row-table-container {
+  overflow: visible !important;
+}
+
+.expanded-row-table-container .ant-table-wrapper {
+  overflow: visible !important;
+}
+
+.expanded-row-table-container .ant-table-content {
+  overflow: visible !important;
+  overflow-x: visible !important;
+}
+
+.expanded-row-table-container .ant-table-container {
+  overflow: visible !important;
+}
+
+.expanded-row-table-container .ant-table {
+  overflow: visible !important;
+}
+
+.ant-table-expanded-row .ant-table-body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

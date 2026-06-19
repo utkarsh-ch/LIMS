@@ -1,0 +1,29 @@
+[Header]		
+		
+[File Information]	
+
+[Configuration]
+Instrument Name	ICPMS2
+	
+		
+[Sample Information]		
+Acquired	1/20/2022 13:05	
+Sample Name	22128	
+Sample ID		
+Injection Volume	1	
+		
+[Option Information]		
+Weight (G)	0.3098	
+Volume (L)	0.05	
+Dilution	2	
+Analyst	ZM	
+Rep. Number	1	
+		
+[Compound Results(ICP)]		
+# of IDs	5	
+ID#	Name	Conc.
+1	As	3
+2	Cd	5
+3	Hg	12
+4	Pb	22
+5	Cr	78

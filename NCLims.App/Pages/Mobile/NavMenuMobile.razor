@@ -1,0 +1,70 @@
+﻿@using Microsoft.AspNetCore.Hosting;
+@using Microsoft.AspNetCore.Http
+@using NCLims.Business;
+
+@inject IWebHostEnvironment Env
+
+<div class="top-row pl-4 navbar navbar-dark">
+    <a class="navbar-brand" href="">NCLims</a>
+    <HostEnvironmentDisplayMobile></HostEnvironmentDisplayMobile>
+    <button class="navbar-toggler" @onclick="ToggleNavMenu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+</div>
+<div class="@NavMenuCssClass" @onclick="ToggleNavMenu">
+    <ul class="nav flex-column mobile-view">
+        @if (!string.IsNullOrWhiteSpace(Name)){
+        <li class="nav-item px-3 mobile-user">
+            <span>Hello, @Name!</span>
+        </li>
+        }
+        <li class="nav-item px-3">
+            <NavLink class="nav-link" href="sampleQueueMobile">
+                <span class="fa fa-tasks" aria-hidden="true"></span> Sample Queue
+            </NavLink>
+        </li>
+        <li class="nav-item px-3">
+            <NavLink class="nav-link">
+                <span class="fa fa-sign-out-alt" aria-hidden="true"></span> <LoginDisplayMobile />
+            </NavLink>
+        </li>
+    </ul>
+</div>
+
+@code {
+    [Inject] private AuthenticationStateProvider _stateProvider { get; set; }
+    [Inject] private IUserDetailService _userDetailService { get; set; }
+    private bool isAdmin = false;
+
+    private bool collapseNavMenu = true;
+
+    private string NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private bool expandSubNavAdmin;
+    private bool expandSubNavBatchSandbox;
+
+    private bool isMichigan;
+    private string Name = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await _stateProvider.GetAuthenticationStateAsync();
+        if (authState.User != null)
+        {
+            isAdmin = authState.User.IsInRole("Admin");
+            isMichigan = _userDetailService.USState?.Abbreviation == "MI";
+            Name = _userDetailService.UserFullName;
+        }
+    }
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+}
+
+<style>
+    .fa, .fas, .far, .fal, .fad, .fab {
+        width: 2rem;
+    }
+</style>
